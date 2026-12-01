@@ -6,7 +6,12 @@
     "base_url": "https://tagtthespellcaster.github.io/",
     "nota_non_affiliazione": "Progetto indipendente, non affiliato ad altre istituzioni museali.",
     "licenza_codice": null,
-    "licenza_contenuti": null
+    "licenza_contenuti": null,
+    "contatti": {
+      "email_utente": "officinadeglienigmi",
+      "email_dominio": "gmail.com",
+      "issues_url": null
+    }
   },
   "sale": [
     { "id": "calcolo-meccanico", "nome": "Calcolo meccanico", "ordine": 1 },
