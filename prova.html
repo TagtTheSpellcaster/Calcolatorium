@@ -283,9 +283,7 @@
   #sale.lab {
     padding-top: 2.5rem;
     padding-bottom: 4rem;
-    background:
-      radial-gradient(ellipse at 82% 18%, rgba(74, 128, 169, .24), transparent 34rem),
-      linear-gradient(120deg, #0b1c2c 0%, #102d48 54%, #081725 100%);
+    background: var(--bg);
   }
   #sale.lab > .wrap::before { content: none; }
   #sale.lab .lab-intro {
@@ -297,18 +295,15 @@
     padding: clamp(1.3rem, 3vw, 2.5rem);
     overflow: hidden;
     position: relative;
-    border: 1px solid rgba(198, 169, 125, .55);
-    border-radius: 16px;
-    background:
-      linear-gradient(115deg, rgba(6, 20, 33, .96), rgba(15, 43, 66, .82)),
-      repeating-linear-gradient(0deg, transparent 0 31px, rgba(172, 201, 222, .06) 32px),
-      repeating-linear-gradient(90deg, transparent 0 31px, rgba(172, 201, 222, .06) 32px);
-    box-shadow: 0 22px 55px rgba(0, 0, 0, .28), inset 0 0 0 5px rgba(255,255,255,.018);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: 0 8px 24px rgba(29, 27, 24, .08);
   }
   #sale.lab .lab-copy { position: relative; z-index: 2; }
   #sale.lab .lab-kicker {
     margin: 0 0 1rem;
-    color: #e8bd7d;
+    color: var(--amber-text);
     font-size: .76rem;
     font-weight: 800;
     letter-spacing: .2em;
@@ -316,7 +311,7 @@
   }
   #sale.lab .lab-copy h2 {
     margin: 0;
-    color: #fff8eb;
+    color: var(--text);
     font-size: clamp(2.6rem, 5vw, 4.2rem);
     line-height: 1;
     letter-spacing: -.025em;
@@ -324,7 +319,7 @@
   #sale.lab .lab-copy .lead {
     max-width: 29rem;
     margin: 1.2rem 0 1.5rem;
-    color: #d0dce5;
+    color: var(--muted);
     font-size: 1.08rem;
     line-height: 1.65;
   }
@@ -333,7 +328,7 @@
     align-items: center;
     gap: .75rem;
     margin: 0;
-    color: #f0d5aa;
+    color: var(--muted);
     font-size: .92rem;
     font-weight: 650;
   }
@@ -342,9 +337,9 @@
     place-items: center;
     width: 2rem;
     height: 2rem;
-    border: 1px solid #c9975b;
+    border: 1px solid var(--rule);
     border-radius: 50%;
-    color: #f0c98e;
+    color: var(--amber-text);
     font-size: .72rem;
     letter-spacing: .04em;
   }
@@ -360,30 +355,30 @@
     gap: .55rem;
     min-height: 5.2rem;
     padding: .85rem .95rem;
-    border: 1px solid rgba(169, 197, 218, .28);
+    border: 1px solid var(--line);
     border-radius: 8px;
-    color: #e7edf2;
-    background: rgba(5, 18, 30, .58);
+    color: var(--text);
+    background: var(--surface);
     font-size: .86rem;
     font-weight: 650;
     line-height: 1.3;
     transition: background .16s ease, border-color .16s ease, transform .16s ease;
   }
   #sale.lab .lab-departments a span {
-    color: #e2b778;
+    color: var(--amber-text);
     font: 700 .7rem/1 system-ui,sans-serif;
     letter-spacing: .14em;
   }
   #sale.lab .lab-departments a:hover {
-    color: #fff;
-    background: rgba(194, 139, 73, .17);
-    border-color: #d2a365;
+    color: var(--text);
+    background: color-mix(in srgb, var(--amber) 9%, var(--surface));
+    border-color: var(--amber);
     transform: translateY(-2px);
   }
   #sale.lab .room {
     padding-top: 1.8rem;
     margin-top: 2.5rem;
-    border-top: 1px solid rgba(180, 204, 225, .3);
+    border-top: 1px solid var(--line);
   }
   #sale.lab .room header {
     display: flex;
@@ -393,13 +388,13 @@
   }
   #sale.lab .room .eyebrow {
     padding: .28rem .65rem;
-    border: 1px solid rgba(230, 183, 119, .55);
+    border: 1px solid var(--rule);
     border-radius: 3px;
-    color: #edc58e;
+    color: var(--amber-text);
     font-size: .72rem;
   }
   #sale.lab .room h3 {
-    color: #fff8eb;
+    color: var(--text);
     font-size: clamp(1.5rem, 3vw, 2rem);
   }
   #sale.lab .card {
@@ -432,14 +427,6 @@
   @media (prefers-reduced-motion: reduce) {
     #sale.lab .lab-departments a { transition: none; }
     #sale.lab .lab-departments a:hover { transform: none; }
-  }
-  @media (prefers-color-scheme: dark) {
-    #sale.lab .lab-intro {
-      background:
-        linear-gradient(115deg, rgba(4, 14, 23, .98), rgba(10, 31, 48, .9)),
-        repeating-linear-gradient(0deg, transparent 0 31px, rgba(172, 201, 222, .05) 32px),
-        repeating-linear-gradient(90deg, transparent 0 31px, rgba(172, 201, 222, .05) 32px);
-    }
   }
 
 </style>
@@ -1065,50 +1052,30 @@
 (function () {
   "use strict";
   var root = document.querySelector("#sale .lab-machine");
-  if (!root) return;
+  var controls = Array.prototype.slice.call(
+    document.querySelectorAll("#sale .lab-departments a")
+  );
+  if (!root || controls.length !== 5) return;
+
   var slides = Array.prototype.slice.call(root.querySelectorAll(".lab-slide"));
-  if (slides.length < 2) return;
+  if (slides.length !== 5) return;
 
-  var reducedMotion = window.matchMedia &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reducedMotion) return;
-
-  var current = 0;
-  var interval = 12000;
-  var timer = null;
-
-  function show(next) {
-    slides[current].classList.remove("is-active");
-    slides[current].setAttribute("aria-hidden", "true");
-    current = next % slides.length;
-    slides[current].classList.add("is-active");
-    slides[current].setAttribute("aria-hidden", "false");
+  function show(index) {
+    slides.forEach(function (slide, i) {
+      var active = i === index;
+      slide.classList.toggle("is-active", active);
+      slide.setAttribute("aria-hidden", active ? "false" : "true");
+    });
   }
 
-  function stop() {
-    if (timer !== null) {
-      window.clearInterval(timer);
-      timer = null;
-    }
-  }
-
-  function start() {
-    if (timer !== null || document.hidden) return;
-    timer = window.setInterval(function () {
-      show(current + 1);
-    }, interval);
-  }
-
-  root.addEventListener("mouseenter", stop);
-  root.addEventListener("mouseleave", start);
-  root.addEventListener("focusin", stop);
-  root.addEventListener("focusout", start);
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden) stop();
-    else start();
+  controls.forEach(function (control, index) {
+    control.addEventListener("mouseenter", function () {
+      show(index);
+    });
+    control.addEventListener("focus", function () {
+      show(index);
+    });
   });
-
-  start();
 })();
 </script>
 
