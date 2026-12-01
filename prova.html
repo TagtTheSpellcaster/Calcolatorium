@@ -368,6 +368,16 @@
     color: #fff8eb;
     font-size: clamp(1.5rem, 3vw, 2rem);
   }
+  #sale.lab .room-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 1.2rem;
+  }
+  #sale.lab .room-nav .pill {
+    padding: .3rem .85rem;
+    font-size: .85rem;
+  }
   #sale.lab .card {
     box-shadow: 0 12px 30px rgba(0, 0, 0, .28);
   }
@@ -833,7 +843,11 @@
           el("p", { "class": "eyebrow", text: "Sala " + roman(s.ordine) }),
           el("h3", { id: hid, text: s.nome })
         ]),
-        ul
+        ul,
+        el("nav", { "class": "room-nav", "aria-label": "Navigazione" }, [
+          el("a", { "class": "pill", href: "#titolo", text: "Torna all’inizio" }),
+          el("a", { "class": "pill", href: "#sale", text: "Torna alle sale" })
+        ])
       ]));
     });
   }
