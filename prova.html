@@ -216,6 +216,69 @@
   footer.site p { margin: .3rem 0; max-width: 46rem; }
 
 
+
+  /* ---------- Tavole tecniche: dissolvenza incrociata ---------- */
+  #sale.lab .lab-machine {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 760 / 430;
+    min-width: 0;
+    transform: translateX(1.5rem) scale(1.08);
+    transform-origin: center;
+    overflow: hidden;
+  }
+  #sale.lab .lab-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.8s ease-in-out, visibility 0s linear 1.8s;
+    pointer-events: none;
+  }
+  #sale.lab .lab-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 1.8s ease-in-out;
+  }
+  #sale.lab .lab-slide svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  #sale.lab .lab-slide .lab-stamp {
+    position: absolute;
+    right: 3%;
+    bottom: 4%;
+    display: grid;
+    place-items: center;
+    width: 3.8rem;
+    height: 3.8rem;
+    border: 2px solid rgba(231, 190, 133, .8);
+    border-radius: 50%;
+    color: #e9c18a;
+    background: rgba(8, 25, 40, .85);
+    font: 800 .7rem/1.1 system-ui,sans-serif;
+    letter-spacing: .08em;
+    text-align: center;
+    transform: rotate(12deg);
+  }
+  @media (max-width: 58rem) {
+  }
+  @media (max-width: 42rem) {
+    #sale.lab .lab-machine {
+      width: 115%;
+      margin-left: -7%;
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #sale.lab .lab-slide,
+    #sale.lab .lab-slide.is-active {
+      transition: none;
+    }
+  }
+
   /* ---------- Laboratorio: ingresso illustrato ---------- */
   #sale.lab {
     padding-top: 2.5rem;
@@ -285,35 +348,6 @@
     font-size: .72rem;
     letter-spacing: .04em;
   }
-  #sale.lab .lab-machine {
-    min-width: 0;
-    position: relative;
-    transform: translateX(1.5rem) scale(1.08);
-    transform-origin: center;
-  }
-  #sale.lab .lab-machine svg {
-    display: block;
-    width: 100%;
-    height: auto;
-    overflow: visible;
-  }
-  #sale.lab .lab-stamp {
-    position: absolute;
-    right: 3%;
-    bottom: 4%;
-    display: grid;
-    place-items: center;
-    width: 3.8rem;
-    height: 3.8rem;
-    border: 2px solid rgba(231, 190, 133, .8);
-    border-radius: 50%;
-    color: #e9c18a;
-    background: rgba(8, 25, 40, .85);
-    font: 800 .7rem/1.1 system-ui,sans-serif;
-    letter-spacing: .08em;
-    text-align: center;
-    transform: rotate(12deg);
-  }
   #sale.lab .lab-departments {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -376,7 +410,6 @@
       grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
       gap: 1rem;
     }
-    #sale.lab .lab-machine { transform: translateX(.7rem) scale(1.12); }
     #sale.lab .lab-departments { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (max-width: 42rem) {
@@ -387,12 +420,7 @@
     }
     #sale.lab .lab-copy h2 { font-size: 2.8rem; }
     #sale.lab .lab-copy .lead { margin-bottom: 1rem; }
-    #sale.lab .lab-machine {
-      width: 115%;
-      margin-left: -7%;
-      transform: none;
-    }
-    #sale.lab .lab-stamp { width: 3rem; height: 3rem; font-size: .6rem; }
+    #sale.lab .lab-slide .lab-stamp { width: 3rem; height: 3rem; font-size: .6rem; }
     #sale.lab .lab-departments {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       margin-bottom: 2rem;
@@ -477,8 +505,9 @@
           <p class="lead">Non limitarti a osservare: scegli una macchina, mettine alla prova il funzionamento e scopri come si è evoluta l’idea di calcolo.</p>
           <p class="lab-instruction"><span class="lab-index">01</span> Scegli un reparto e comincia a esplorare.</p>
         </div>
-        <div class="lab-machine" aria-hidden="true">
-          <svg viewBox="0 0 760 430" role="presentation" xmlns="http://www.w3.org/2000/svg">
+        <div class="lab-machine" aria-label="Tavole tecniche delle cinque sale">
+  <div class="lab-slide is-active" data-plate="0" aria-hidden="false">
+<svg viewBox="0 0 760 430" role="presentation" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="machineMetal" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stop-color="#f0d7a8"/>
@@ -563,7 +592,149 @@
               <text x="38" y="108">TRASMISSIONE</text><text x="612" y="220">REGISTRI</text><text x="174" y="402">RUOTE DENTATE</text>
             </g>
           </svg>
-          <span class="lab-stamp">LAB<br>01</span>
+<span class="lab-stamp">LAB<br>01</span>
+</div>
+  <div class="lab-slide" data-plate="1" aria-hidden="true">
+<svg viewBox="0 0 760 430" role="presentation" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="p2grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#a9c5dc" stroke-opacity=".15"/></pattern>
+    <linearGradient id="p2brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0d7a8"/><stop offset=".5" stop-color="#b98a50"/><stop offset="1" stop-color="#73502f"/></linearGradient>
+  </defs>
+  <rect x="18" y="18" width="724" height="394" rx="8" fill="url(#p2grid)" stroke="#9bbbd5" stroke-opacity=".35"/>
+  <g fill="none" stroke="#a9c5dc" stroke-opacity=".4">
+    <path d="M38 66H722M38 366H722M90 36V394M670 36V394" stroke-dasharray="5 7"/>
+    <path d="M380 38V390M60 215H700" stroke-dasharray="12 5 2 5"/>
+    <rect x="95" y="105" width="570" height="230" rx="4"/>
+  </g>
+  <g stroke="url(#p2brass)" stroke-width="4" fill="#102b45">
+    <path d="M130 142H630V304H130Z"/>
+    <path d="M155 165H605V281H155Z" stroke-width="2"/>
+    <path d="M185 188H575V256H185Z" stroke-width="2"/>
+  </g>
+  <g fill="#e5c28d" stroke="#b98a50" stroke-width="2">
+    <rect x="202" y="199" width="38" height="46" rx="3"/><rect x="248" y="199" width="38" height="46" rx="3"/>
+    <rect x="294" y="199" width="38" height="46" rx="3"/><rect x="340" y="199" width="38" height="46" rx="3"/>
+    <rect x="386" y="199" width="38" height="46" rx="3"/><rect x="432" y="199" width="38" height="46" rx="3"/>
+    <rect x="478" y="199" width="38" height="46" rx="3"/><rect x="524" y="199" width="38" height="46" rx="3"/>
+  </g>
+  <g fill="#18324a">
+    <circle cx="221" cy="210" r="5"/><circle cx="267" cy="234" r="5"/><circle cx="313" cy="210" r="5"/>
+    <circle cx="359" cy="234" r="5"/><circle cx="405" cy="210" r="5"/><circle cx="451" cy="234" r="5"/>
+    <circle cx="497" cy="210" r="5"/><circle cx="543" cy="234" r="5"/>
+  </g>
+  <g stroke="#d7b47e" fill="none" stroke-width="3">
+    <path d="M155 126V98H605V126M155 320V346H605V320"/>
+    <path d="M178 174V151H582V174M178 270V293H582V270"/>
+    <path d="M221 245V267M313 245V267M405 245V267M497 245V267"/>
+    <path d="M221 267H497" stroke-dasharray="4 5"/>
+  </g>
+  <g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="11" letter-spacing="2">
+    <text x="38" y="52">TAVOLA 02 / MACCHINE PROGRAMMABILI</text>
+    <text x="566" y="392">FIG. B — 1804 / 1843</text>
+  </g>
+  <g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="10">
+    <text x="104" y="91">CARTONE PERFORATO</text><text x="548" y="151">SEQUENZA</text>
+    <text x="110" y="355">ISTRUZIONI CODIFICATE</text>
+  </g>
+  <g stroke="#e6bf87" fill="none" stroke-width="1.5">
+    <path d="M183 95L221 192M620 155L562 198M180 349L221 270"/>
+  </g>
+</svg>
+<span class="lab-stamp">LAB<br>02</span>
+</div>
+  <div class="lab-slide" data-plate="2" aria-hidden="true">
+<svg viewBox="0 0 760 430" role="presentation" xmlns="http://www.w3.org/2000/svg">
+  <defs><pattern id="p3grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#a9c5dc" stroke-opacity=".15"/></pattern></defs>
+  <rect x="18" y="18" width="724" height="394" rx="8" fill="url(#p3grid)" stroke="#9bbbd5" stroke-opacity=".35"/>
+  <g fill="none" stroke="#a9c5dc" stroke-opacity=".4"><path d="M38 66H722M38 366H722M90 36V394M670 36V394" stroke-dasharray="5 7"/><path d="M380 38V390M60 215H700" stroke-dasharray="12 5 2 5"/></g>
+  <g fill="#102b45" stroke="#d0aa72" stroke-width="3">
+    <path d="M115 145H235L270 215L235 285H115L150 215Z"/>
+    <path d="M310 145H430L465 215L430 285H310L345 215Z"/>
+    <path d="M510 145H630L665 215L630 285H510L545 215Z"/>
+  </g>
+  <g fill="#f0d7a8" font-family="Georgia,serif" font-size="25" text-anchor="middle">
+    <text x="190" y="223">AND</text><text x="385" y="223">OR</text><text x="585" y="223">NOT</text>
+  </g>
+  <g stroke="#d0aa72" stroke-width="4" fill="none">
+    <path d="M48 180H115M48 250H115M270 215H310M235 215H270M465 215H510M630 215H700"/>
+    <path d="M700 215l-13 -8v16z" fill="#d0aa72"/>
+  </g>
+  <g fill="#17344d" stroke="#9dbbd2" stroke-width="2">
+    <rect x="72" y="94" width="80" height="34" rx="4"/><rect x="72" y="302" width="80" height="34" rx="4"/>
+    <rect x="608" y="94" width="80" height="34" rx="4"/>
+  </g>
+  <g fill="#d9e7f1" font-family="system-ui,sans-serif" font-size="12" text-anchor="middle"><text x="112" y="116">INGRESSO</text><text x="112" y="324">INGRESSO</text><text x="648" y="116">USCITA</text></g>
+  <g stroke="#d0aa72" stroke-width="2" fill="none"><path d="M112 128V180M112 302V250M648 128V215"/></g>
+  <g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="11" letter-spacing="2"><text x="38" y="52">TAVOLA 03 / LOGICA E COMPUTABILITÀ</text><text x="568" y="392">FIG. C — 1936 / 1965</text></g>
+  <g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="10"><text x="110" y="78">ALGEBRA BOOLEANA</text><text x="518" y="350">CIRCUITO COMBINATORIO</text></g>
+  <g stroke="#e6bf87" fill="none"><path d="M178 82L190 142M588 345L585 289"/></g>
+</svg>
+<span class="lab-stamp">LAB<br>03</span>
+</div>
+  <div class="lab-slide" data-plate="3" aria-hidden="true">
+<svg viewBox="0 0 760 430" role="presentation" xmlns="http://www.w3.org/2000/svg">
+  <defs><pattern id="p4grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#a9c5dc" stroke-opacity=".15"/></pattern><linearGradient id="p4metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#efd6a6"/><stop offset="1" stop-color="#8d6538"/></linearGradient></defs>
+  <rect x="18" y="18" width="724" height="394" rx="8" fill="url(#p4grid)" stroke="#9bbbd5" stroke-opacity=".35"/>
+  <g fill="none" stroke="#a9c5dc" stroke-opacity=".4"><path d="M38 66H722M38 366H722M90 36V394M670 36V394" stroke-dasharray="5 7"/><path d="M380 38V390M60 215H700" stroke-dasharray="12 5 2 5"/></g>
+  <g transform="translate(380 220)">
+    <path d="M-225 -94Q-225 -112 -205 -112H205Q225 -112 225 -94V112H-225Z" fill="#102b45" stroke="#d0aa72" stroke-width="4"/>
+    <path d="M-205 -82H205V85H-205Z" fill="#0b2033" stroke="#8daec8" stroke-opacity=".8" stroke-width="2"/>
+    <g fill="url(#p4metal)" stroke="#684b2d" stroke-width="3">
+      <circle cx="-130" cy="-3" r="65"/><circle cx="0" cy="-3" r="65"/><circle cx="130" cy="-3" r="65"/>
+    </g>
+    <g fill="#16314a" stroke="#e5c28d" stroke-width="2">
+      <circle cx="-130" cy="-3" r="49"/><circle cx="0" cy="-3" r="49"/><circle cx="130" cy="-3" r="49"/>
+    </g>
+    <g fill="#e8c995" font-family="Georgia,serif" font-size="22" text-anchor="middle">
+      <text x="-130" y="5">I</text><text x="0" y="5">II</text><text x="130" y="5">III</text>
+    </g>
+    <g stroke="#d0aa72" stroke-width="3" fill="none"><path d="M-130 -52V-40M-130 40V52M0 -52V-40M0 40V52M130 -52V-40M130 40V52"/><path d="M-180 88H180"/></g>
+    <g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="10" text-anchor="middle"><text x="-130" y="75">ROTORE I</text><text x="0" y="75">ROTORE II</text><text x="130" y="75">ROTORE III</text></g>
+    <path d="M-190 -112V-140H190V-112" fill="none" stroke="#d0aa72" stroke-width="3"/>
+    <g fill="#e5c28d" stroke="#7d5a35" stroke-width="2">
+      <rect x="-175" y="-168" width="350" height="26" rx="4"/>
+      <rect x="-158" y="-161" width="25" height="12"/><rect x="-112" y="-161" width="25" height="12"/><rect x="-66" y="-161" width="25" height="12"/>
+      <rect x="-20" y="-161" width="25" height="12"/><rect x="26" y="-161" width="25" height="12"/><rect x="72" y="-161" width="25" height="12"/><rect x="118" y="-161" width="25" height="12"/>
+    </g>
+  </g>
+  <g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="11" letter-spacing="2"><text x="38" y="52">TAVOLA 04 / CRITTOGRAFIA</text><text x="566" y="392">FIG. D — 1918 / 1945</text></g>
+  <g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="10"><text x="95" y="133">CABLATURA INTERNA</text><text x="548" y="133">DISCHI CIFRANTI</text><text x="105" y="345">SOSTITUZIONE POLIALFABETICA</text></g>
+  <g stroke="#e6bf87" fill="none" stroke-width="1.5"><path d="M208 137L258 174M548 137L510 176M248 341L315 311"/></g>
+</svg>
+<span class="lab-stamp">LAB<br>04</span>
+</div>
+  <div class="lab-slide" data-plate="4" aria-hidden="true">
+<svg viewBox="0 0 760 430" role="presentation" xmlns="http://www.w3.org/2000/svg">
+  <defs><pattern id="p5grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#a9c5dc" stroke-opacity=".15"/></pattern></defs>
+  <rect x="18" y="18" width="724" height="394" rx="8" fill="url(#p5grid)" stroke="#9bbbd5" stroke-opacity=".35"/>
+  <g fill="none" stroke="#a9c5dc" stroke-opacity=".4"><path d="M38 66H722M38 366H722M90 36V394M670 36V394" stroke-dasharray="5 7"/><path d="M380 38V390M60 215H700" stroke-dasharray="12 5 2 5"/></g>
+  <g transform="translate(240 220)" stroke="#d0aa72" stroke-width="3" fill="none">
+    <path d="M-112 -118H112L112 118H-112Z"/>
+    <path d="M-112 -43H112M-112 43H112M-37 -118V118M37 -118V118" stroke-opacity=".5"/>
+    <g fill="#d7b47e" stroke="#795832">
+      <circle cx="-74" cy="-80" r="12"/><circle cx="0" cy="-80" r="12"/><circle cx="74" cy="-80" r="12"/>
+      <circle cx="-74" cy="0" r="12"/><circle cx="0" cy="0" r="12"/><circle cx="74" cy="0" r="12"/>
+      <circle cx="-74" cy="80" r="12"/><circle cx="0" cy="80" r="12"/><circle cx="74" cy="80" r="12"/>
+    </g>
+    <path d="M-74 -80L0 0L74 80M74 -80L0 0L-74 80" stroke="#e6c58e" stroke-dasharray="5 6"/>
+  </g>
+  <g transform="translate(530 218)">
+    <circle r="112" fill="#102b45" stroke="#d0aa72" stroke-width="3"/>
+    <circle r="89" fill="none" stroke="#9bbbd5" stroke-width="2" stroke-dasharray="4 7"/>
+    <path d="M-70 -70L70 70M70 -70L-70 70M0 -89V89M-89 0H89" stroke="#d0aa72" stroke-opacity=".7" stroke-width="2"/>
+    <path d="M-58 -58L58 -58L58 58L-58 58Z" fill="none" stroke="#d0aa72" stroke-width="2"/>
+    <path d="M0 -58L58 0L0 58L-58 0Z" fill="none" stroke="#d0aa72" stroke-width="2"/>
+    <circle r="9" fill="#e4c28d"/>
+    <g fill="#e4c28d" font-family="Georgia,serif" font-size="14" text-anchor="middle"><text x="0" y="-130">N</text><text x="130" y="5">E</text><text x="0" y="137">S</text><text x="-130" y="5">O</text></g>
+  </g>
+  <g stroke="#d0aa72" fill="none" stroke-width="3"><path d="M352 220H402M390 210L402 220L390 230"/></g>
+  <g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="11" letter-spacing="2"><text x="38" y="52">TAVOLA 05 / MODELLI E LINGUAGGI</text><text x="566" y="392">FIG. E — 1883 / 1986</text></g>
+  <g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="10"><text x="112" y="83">RICORSIONE</text><text x="480" y="85">AUTOMI CELLULARI</text><text x="98" y="365">SEQUENZA DI MOSSE</text></g>
+  <g stroke="#e6bf87" fill="none" stroke-width="1.5"><path d="M180 87L204 103M526 90L530 106M195 360L240 339"/></g>
+</svg>
+<span class="lab-stamp">LAB<br>05</span>
+</div>
+</div>r>01</span>
         </div>
       </div>
       <nav class="lab-departments" aria-label="Accesso diretto ai reparti">
@@ -889,5 +1060,57 @@
     });
 })();
 </script>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.querySelector("#sale .lab-machine");
+  if (!root) return;
+  var slides = Array.prototype.slice.call(root.querySelectorAll(".lab-slide"));
+  if (slides.length < 2) return;
+
+  var reducedMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reducedMotion) return;
+
+  var current = 0;
+  var interval = 12000;
+  var timer = null;
+
+  function show(next) {
+    slides[current].classList.remove("is-active");
+    slides[current].setAttribute("aria-hidden", "true");
+    current = next % slides.length;
+    slides[current].classList.add("is-active");
+    slides[current].setAttribute("aria-hidden", "false");
+  }
+
+  function stop() {
+    if (timer !== null) {
+      window.clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  function start() {
+    if (timer !== null || document.hidden) return;
+    timer = window.setInterval(function () {
+      show(current + 1);
+    }, interval);
+  }
+
+  root.addEventListener("mouseenter", stop);
+  root.addEventListener("mouseleave", start);
+  root.addEventListener("focusin", stop);
+  root.addEventListener("focusout", start);
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) stop();
+    else start();
+  });
+
+  start();
+})();
+</script>
+
 </body>
 </html>
