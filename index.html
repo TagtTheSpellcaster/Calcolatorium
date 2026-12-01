@@ -808,7 +808,7 @@
 
     var meta = [];
     if (r.fascia_eta) meta.push(["Età", r.fascia_eta]);
-    if (r.durata_minuti) meta.push(["Durata", r.durata_minuti + " minuti"]);
+    if (r.durata_minuti) meta.push(["Visita di base", "circa " + r.durata_minuti + " minuti"]);
     if (r.prerequisiti) meta.push(["Prerequisiti", r.prerequisiti]);
     if (meta.length) {
       var dl = el("dl");
