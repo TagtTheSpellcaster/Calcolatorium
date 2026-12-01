@@ -314,6 +314,49 @@
     text-align: center;
     transform: rotate(12deg);
   }
+  #sale.lab > .wrap {
+    position: relative;
+    isolation: isolate;
+  }
+  #sale.lab .lab-circuit-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 0;
+  }
+  #sale.lab .lab-circuit-layer path {
+    fill: none;
+    stroke: #c99a5c;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: .78;
+    vector-effect: non-scaling-stroke;
+  }
+  #sale.lab .lab-circuit-layer path.trace-highlight {
+    stroke: #e5bd80;
+    stroke-width: 3.2;
+    opacity: .22;
+  }
+  #sale.lab .lab-circuit-layer circle {
+    fill: #102b45;
+    stroke: #e2b778;
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+  #sale.lab .lab-circuit-layer circle.via-core {
+    fill: #e2b778;
+    stroke: none;
+  }
+  #sale.lab .lab-intro,
+  #sale.lab .lab-departments,
+  #sale.lab #sale-list {
+    position: relative;
+    z-index: 1;
+  }
   #sale.lab .lab-departments {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1012,5 +1055,79 @@
 </body>
 </html>
 
+
+<script>
+(function () {
+  "use strict";
+  var section = document.getElementById("sale");
+  if (!section) return;
+  var wrap = section.querySelector(":scope > .wrap");
+  var nav = section.querySelector(".lab-departments");
+  var list = section.querySelector("#sale-list");
+  if (!wrap || !nav || !list) return;
+
+  var svgNS = "http://www.w3.org/2000/svg";
+  var layer = document.createElementNS(svgNS, "svg");
+  layer.setAttribute("class", "lab-circuit-layer");
+  layer.setAttribute("aria-hidden", "true");
+  layer.setAttribute("preserveAspectRatio", "none");
+  wrap.insertBefore(layer, wrap.firstChild);
+
+  function node(name, attrs) {
+    var el = document.createElementNS(svgNS, name);
+    Object.keys(attrs).forEach(function (key) { el.setAttribute(key, attrs[key]); });
+    return el;
+  }
+  function draw() {
+    var bounds = wrap.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+    layer.setAttribute("viewBox", "0 0 " + bounds.width + " " + bounds.height);
+    layer.setAttribute("width", bounds.width);
+    layer.setAttribute("height", bounds.height);
+    layer.replaceChildren();
+
+    var buttons = Array.from(nav.querySelectorAll("a"));
+    buttons.forEach(function (button, index) {
+      var targetId = decodeURIComponent(button.getAttribute("href").slice(1));
+      var room = document.getElementById(targetId);
+      if (!room) return;
+      var header = room.querySelector("header");
+      if (!header) return;
+      var b = button.getBoundingClientRect();
+      var h = header.getBoundingClientRect();
+      var sx = b.left + b.width / 2 - bounds.left;
+      var sy = b.bottom - bounds.top;
+      var ex = h.left - bounds.left + 5;
+      var ey = h.top + Math.min(h.height / 2, 22) - bounds.top;
+      var laneX = 7 + index * 7;
+      var turnY = sy + 14 + index * 8;
+      var radius = 7;
+      var d = [
+        "M", sx, sy,
+        "V", turnY - radius,
+        "Q", sx, turnY, sx - radius, turnY,
+        "H", laneX + radius,
+        "Q", laneX, turnY, laneX, turnY + radius,
+        "V", ey - radius,
+        "Q", laneX, ey, laneX + radius, ey,
+        "H", ex
+      ].join(" ");
+      layer.appendChild(node("path", { d: d, "class": "trace-highlight" }));
+      layer.appendChild(node("path", { d: d }));
+      layer.appendChild(node("circle", { cx: sx, cy: sy, r: 5 }));
+      layer.appendChild(node("circle", { cx: sx, cy: sy, r: 1.8, "class": "via-core" }));
+      layer.appendChild(node("circle", { cx: ex, cy: ey, r: 5 }));
+      layer.appendChild(node("circle", { cx: ex, cy: ey, r: 1.8, "class": "via-core" }));
+    });
+  }
+  draw();
+  window.addEventListener("resize", draw, { passive: true });
+  if (window.ResizeObserver) {
+    var observer = new ResizeObserver(draw);
+    observer.observe(wrap);
+  }
+  window.addEventListener("load", draw, { once: true });
+})();
+</script>
 </body>
 </html>
