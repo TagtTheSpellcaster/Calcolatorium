@@ -767,7 +767,7 @@
     var shot = online
       ? el("a", { "class": "shot", href: r.url, target: "_blank", rel: "noopener", tabindex: "-1", "aria-hidden": "true" })
       : el("div", { "class": "shot", "aria-hidden": "true" });
-    var src = r.immagine || (r.slug ? "img/" + r.slug + ".webp" : null);
+    var src = r.immagine || (r.id === "antikythera" ? "img/machinatio-antikythera.webp" : (r.slug ? "img/" + r.slug + ".webp" : null));
     if (!src) { shot.appendChild(placeholder(r)); return shot; }
     var img = el("img", { alt: "", width: "640", height: "400", loading: "lazy", decoding: "async" });
     img.addEventListener("error", function () { shot.replaceChildren(placeholder(r)); });
@@ -889,125 +889,5 @@
     });
 })();
 </script>
-
-<script>
-(function () {
-  "use strict";
-
-  var image = document.querySelector("#sale .lab-machine svg");
-  var buttons = document.querySelectorAll("#sale .lab-departments a");
-  if (!image || buttons.length !== 5) return;
-
-  var original = image.innerHTML;
-
-  var plates = [
-    original,
-    `
-      <defs>
-        <pattern id="plateGrid2" width="18" height="18" patternUnits="userSpaceOnUse">
-          <path d="M18 0H0V18" fill="none" stroke="#a9c5dc" stroke-opacity=".15"/>
-        </pattern>
-        <linearGradient id="plateMetal2" x2="1" y2="1">
-          <stop stop-color="#f0d7a8"/><stop offset="1" stop-color="#9b7041"/>
-        </linearGradient>
-      </defs>
-      <rect x="18" y="18" width="724" height="394" rx="8" fill="url(#plateGrid2)" stroke="#9bbbd5" stroke-opacity=".35"/>
-      <g fill="none" stroke="#a9c5dc" stroke-opacity=".5">
-        <path d="M45 75H715M45 350H715" stroke-dasharray="5 7"/>
-        <path d="M100 40V390M660 40V390" stroke-dasharray="5 7"/>
-      </g>
-      <g transform="translate(380 210)">
-        <rect x="-220" y="-112" width="440" height="224" rx="7" fill="#102b45" stroke="url(#plateMetal2)" stroke-width="5"/>
-        <rect x="-195" y="-86" width="390" height="172" fill="#0b2033" stroke="#9bbbd5" stroke-width="2"/>
-        <g fill="#e9d7b2" stroke="#b98a50" stroke-width="2">
-          <rect x="-170" y="-58" width="340" height="40" rx="3"/>
-          <rect x="-170" y="5" width="340" height="40" rx="3"/>
-        </g>
-        <g fill="#0d2745">
-          ${Array.from({length: 17}, (_,i) => `<circle cx="${-158+i*19.7}" cy="-38" r="5"/><circle cx="${-158+i*19.7}" cy="25" r="5"/>`).join("")}
-        </g>
-        <path d="M-205 125H205L178 155H-178Z" fill="#142b40" stroke="#c39a63" stroke-width="3"/>
-      </g>
-      <g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="12" letter-spacing="2">
-        <text x="38" y="52">TAVOLA 02 / MACCHINE PROGRAMMABILI</text>
-        <text x="570" y="392">FIG. B — 1804 / 1837</text>
-      </g>
-    `,
-    `
-      <defs>
-        <pattern id="plateGrid3" width="18" height="18" patternUnits="userSpaceOnUse">
-          <path d="M18 0H0V18" fill="none" stroke="#a9c5dc" stroke-opacity=".15"/>
-        </pattern>
-      </defs>
-      <rect x="18" y="18" width="724" height="394" rx="8" fill="url(#plateGrid3)" stroke="#9bbbd5" stroke-opacity=".35"/>
-      <g fill="none" stroke="#9bbbd5" stroke-opacity=".55" stroke-width="2">
-        <path d="M70 210H180M580 210H690M380 70V130M380 290V360"/>
-        <path d="M180 210L260 130M180 210L260 290M500 130L580 210M500 290L580 210"/>
-      </g>
-      <g stroke="#d0aa72" stroke-width="4" fill="#102b45">
-        <path d="M270 100H480L520 210L480 320H270L230 210Z"/>
-        <path d="M105 115H180L205 160V260L180 305H105Z"/>
-        <path d="M555 115H630L655 160V260L630 305H555Z"/>
-      </g>
-      <g fill="#e7c58d" font-family="Georgia,serif" font-size="27" text-anchor="middle">
-        <text x="375" y="220">AND</text><text x="145" y="220">IN</text><text x="595" y="220">OUT</text>
-      </g>
-      <g fill="none" stroke="#d0aa72" stroke-width="3">
-        <circle cx="70" cy="210" r="7"/><circle cx="690" cy="210" r="7"/>
-        <path d="M340 62H410M340 358H410"/>
-      </g>
-      <g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="12" letter-spacing="2">
-        <text x="38" y="52">TAVOLA 03 / LOGICA E COMPUTABILITÀ</text>
-        <text x="570" y="392">FIG. C — 1936 / 1965</text>
-      </g>
-    `,
-    `
-      <defs>
-        <pattern id="plateGrid4" width="18" height="18" patternUnits="userSpaceOnUse">
-          <path d="M18 0H0V18" fill="none" stroke="#a9c5dc" stroke-opacity=".15"/>
-        </pattern>
-      </defs>
-      <rect x="18" y="18" width="724" height="394" rx="8" fill="url(#plateGrid4)" stroke="#9bbbd5" stroke-opacity=".35"/>
-      <g transform="translate(380 215)">
-        <rect x="-245" y="-118" width="490" height="236" rx="12" fill="#102b45" stroke="#d0aa72" stroke-width="5"/>
-        <rect x="-220" y="-91" width="440" height="182" rx="5" fill="#0b2033" stroke="#9bbbd5" stroke-width="2"/>
-        ${[-150,-50,50,150].map((x,i)=>`<g transform="translate(${x} 0)"><circle r="62" fill="#142f49" stroke="#c9a16a" stroke-width="4"/><circle r="48" fill="none" stroke="#9bbbd5" stroke-dasharray="3 5" stroke-width="2"/><circle r="8" fill="#d4b17d"/><path d="M0-42V-12M0 12V42M-42 0H-12M12 0H42" stroke="#d4b17d" stroke-width="5"/><text x="0" y="5" text-anchor="middle" fill="#e7c58d" font-family="Georgia" font-size="20">${i+1}</text></g>`).join("")}
-        <path d="M-205 135H205L180 160H-180Z" fill="#142b40" stroke="#c39a63" stroke-width="3"/>
-      </g>
-      <g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="12" letter-spacing="2">
-        <text x="38" y="52">TAVOLA 04 / CRITTOGRAFIA</text>
-        <text x="570" y="392">FIG. D — ROTORI</text>
-      </g>
-    `,
-    `
-      <defs>
-        <pattern id="plateGrid5" width="18" height="18" patternUnits="userSpaceOnUse">
-          <path d="M18 0H0V18" fill="none" stroke="#a9c5dc" stroke-opacity=".15"/>
-        </pattern>
-      </defs>
-      <rect x="18" y="18" width="724" height="394" rx="8" fill="url(#plateGrid5)" stroke="#9bbbd5" stroke-opacity=".35"/>
-      <g transform="translate(380 210)" stroke="#c9a16a" stroke-width="2">
-        ${Array.from({length: 7}, (_,r)=>Array.from({length: 11},(_,c)=>`<rect x="${-220+c*44}" y="${-130+r*40}" width="34" height="30" rx="3" fill="${(r+c)%3===0?'#d0aa72':'#102b45'}" fill-opacity="${(r+c)%3===0?'.9':'1'}"/>`).join("")).join("")}
-      </g>
-      <g fill="none" stroke="#9bbbd5" stroke-width="2" stroke-dasharray="5 6">
-        <path d="M115 210H205M555 210H645M380 55V95M380 325V365"/>
-      </g>
-      <g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="12" letter-spacing="2">
-        <text x="38" y="52">TAVOLA 05 / MODELLI E LINGUAGGI</text>
-        <text x="570" y="392">FIG. E — AUTOMI</text>
-      </g>
-    `
-  ];
-
-  buttons.forEach(function (button, index) {
-    function selectImage() {
-      image.innerHTML = plates[index];
-    }
-    button.addEventListener("mouseenter", selectImage);
-    button.addEventListener("focus", selectImage);
-  });
-})();
-</script>
-
 </body>
 </html>
