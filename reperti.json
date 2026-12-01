@@ -10,10 +10,10 @@
   },
   "sale": [
     { "id": "calcolo-meccanico", "nome": "Calcolo meccanico", "ordine": 1 },
-    { "id": "macchine-programmabili", "nome": "Macchine programmabili e schede perforate", "ordine": 2 },
-    { "id": "logica-computabilita", "nome": "Logica, computabilità e architettura", "ordine": 3 },
+    { "id": "macchine-programmabili", "nome": "Macchine programmabili e schede perforate", "nome_breve": "Macchine programmabili", "ordine": 2 },
+    { "id": "logica-computabilita", "nome": "Logica, computabilità e architettura", "nome_breve": "Logica e computabilità", "ordine": 3 },
     { "id": "crittografia", "nome": "Crittografia", "ordine": 4 },
-    { "id": "modelli-linguaggi", "nome": "Modelli di computazione e programmazione", "ordine": 5 }
+    { "id": "modelli-linguaggi", "nome": "Modelli di computazione e programmazione", "nome_breve": "Modelli e linguaggi", "ordine": 5 }
   ],
   "reperti": [
     {

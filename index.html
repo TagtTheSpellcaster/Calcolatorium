@@ -53,7 +53,8 @@
   }
   h1, h2, h3 { font-family: "Iowan Old Style", Georgia, "Times New Roman", serif; line-height: 1.2; }
   a { color: inherit; text-decoration: none; }
-  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  /* Anello a due toni: leggibile sia su sfondo chiaro sia sulle aree scure (hero, sale, footer) */
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
   .skip {
     position: absolute; left: -999px; top: 0;
     background: var(--surface); color: var(--text); padding: .5rem 1rem; z-index: 20;
@@ -214,7 +215,7 @@
 
   footer.site { margin-top: 3rem; border-top: 1px solid rgba(158,197,232,.28); padding: 1.5rem 0 3rem; background: #0d2745; color: #d6e4f3; font-size: .95rem; }
   footer.site p { margin: .3rem 0; max-width: 46rem; }
-  footer.site .brandline { margin-top: .8rem; max-width: none; color: #a9c5dc; font: 500 clamp(.45rem, 1.1vw, .825rem)/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .16em; text-transform: uppercase; }
+  footer.site .brandline { margin-top: .8rem; max-width: none; color: #a9c5dc; font: 500 clamp(.7rem, 1.1vw, .825rem)/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; white-space: normal; overflow-wrap: anywhere; }
 
 
   /* ---------- Laboratorio: ingresso illustrato ---------- */
@@ -318,7 +319,7 @@
   }
   #sale.lab .lab-departments {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
     gap: .65rem;
     margin: 1rem 0 3rem;
   }
@@ -410,7 +411,7 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       margin-bottom: 2rem;
     }
-    #sale.lab .lab-departments a:last-child { grid-column: 1 / -1; }
+    #sale.lab .lab-departments a:last-child:nth-child(odd) { grid-column: 1 / -1; }
     #sale.lab .room header { align-items: center; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -577,13 +578,7 @@
           <span class="lab-stamp">LAB<br>01</span>
         </div>
       </div>
-      <nav class="lab-departments" aria-label="Accesso diretto ai reparti">
-        <a href="#calcolo-meccanico"><span>01</span> Calcolo meccanico</a>
-        <a href="#macchine-programmabili"><span>02</span> Macchine programmabili</a>
-        <a href="#logica-computabilita"><span>03</span> Logica e computabilità</a>
-        <a href="#crittografia"><span>04</span> Crittografia</a>
-        <a href="#modelli-linguaggi"><span>05</span> Modelli e linguaggi</a>
-      </nav>
+      <nav class="lab-departments" id="lab-departments" aria-label="Accesso diretto ai reparti"></nav>
       <div id="sale-list"></div>
     </div>
   </section>
@@ -831,6 +826,18 @@
     ]);
   }
 
+  function buildDepartments(data) {
+    var nav = document.getElementById("lab-departments");
+    data.sale.slice().sort(function (a, b) { return a.ordine - b.ordine; }).forEach(function (s) {
+      var hasItems = data.reperti.some(function (r) { return r.sala === s.id; });
+      if (!hasItems) return;
+      nav.appendChild(el("a", { href: "#" + s.id, "data-sala": s.id }, [
+        el("span", { text: (s.ordine < 10 ? "0" : "") + s.ordine }),
+        " " + (s.nome_breve || s.nome)
+      ]));
+    });
+  }
+
   function buildSale(data, byId) {
     var container = document.getElementById("sale-list");
     data.sale.slice().sort(function (a, b) { return a.ordine - b.ordine; }).forEach(function (s) {
@@ -845,7 +852,7 @@
           el("h3", { id: hid, text: s.nome })
         ]),
         ul,
-        el("nav", { "class": "room-nav", "aria-label": "Navigazione" }, [
+        el("div", { "class": "room-nav" }, [
           el("a", { "class": "pill", href: "#titolo", text: "Torna all’inizio" }),
           el("a", { "class": "pill", href: "#sale", text: "Torna alle sale" })
         ])
@@ -887,6 +894,7 @@
     buildTape(m.titolo || "Museo");
     buildTimeline(data.reperti);
     initTimeline();
+    buildDepartments(data);
     buildSale(data, byId);
     buildPercorsi(data, byId);
   }
@@ -910,14 +918,16 @@
   "use strict";
 
   var image = document.querySelector("#sale .lab-machine svg");
-  var buttons = document.querySelectorAll("#sale .lab-departments a");
-  if (!image || buttons.length !== 5) return;
+  var nav = document.getElementById("lab-departments");
+  if (!image || !nav) return;
 
   var original = image.innerHTML;
 
-  var plates = [
-    original,
-    `
+  /* Le tavole sono associate all'id della sala (campo "id" in reperti.json).
+     Una sala senza tavola lascia visibile quella corrente. */
+  var plates = {
+    "calcolo-meccanico": original,
+    "macchine-programmabili": `
       <defs>
         <pattern id="plateGrid2" width="18" height="18" patternUnits="userSpaceOnUse">
           <path d="M18 0H0V18" fill="none" stroke="#a9c5dc" stroke-opacity=".15"/>
@@ -948,7 +958,7 @@
         <text x="570" y="392">FIG. B — 1804 / 1837</text>
       </g>
     `,
-    `
+    "logica-computabilita": `
       <defs>
         <pattern id="plateGrid3" width="18" height="18" patternUnits="userSpaceOnUse">
           <path d="M18 0H0V18" fill="none" stroke="#a9c5dc" stroke-opacity=".15"/>
@@ -976,7 +986,7 @@
         <text x="570" y="392">FIG. C — 1936 / 1965</text>
       </g>
     `,
-    `
+    "crittografia": `
       <defs>
         <pattern id="plateGrid4" width="18" height="18" patternUnits="userSpaceOnUse">
           <path d="M18 0H0V18" fill="none" stroke="#a9c5dc" stroke-opacity=".15"/>
@@ -994,7 +1004,7 @@
         <text x="570" y="392">FIG. D — ROTORI</text>
       </g>
     `,
-    `
+    "modelli-linguaggi": `
       <defs>
         <pattern id="plateGrid5" width="18" height="18" patternUnits="userSpaceOnUse">
           <path d="M18 0H0V18" fill="none" stroke="#a9c5dc" stroke-opacity=".15"/>
@@ -1012,20 +1022,18 @@
         <text x="570" y="392">FIG. E — AUTOMI</text>
       </g>
     `
-  ];
+  };
 
-  buttons.forEach(function (button, index) {
-    function selectImage() {
-      image.innerHTML = plates[index];
-    }
-    button.addEventListener("mouseenter", selectImage);
-    button.addEventListener("focus", selectImage);
-  });
+  function selectPlate(e) {
+    var link = e.target.closest ? e.target.closest("a[data-sala]") : null;
+    if (!link) return;
+    var plate = plates[link.getAttribute("data-sala")];
+    if (plate) image.innerHTML = plate;
+  }
+  nav.addEventListener("mouseover", selectPlate);
+  nav.addEventListener("focusin", selectPlate);
 })();
 </script>
-
-</body>
-</html>
 
 </body>
 </html>
