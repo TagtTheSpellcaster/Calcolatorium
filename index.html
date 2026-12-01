@@ -210,15 +210,30 @@
   }
 
   /* ---------- Percorsi ---------- */
-  .path { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.3rem; margin: 0 0 1rem; }
-  .path h3 { margin: 0 0 .75rem; font-size: 1.3rem; }
-  .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: .5rem; }
-  .steps li { counter-increment: step; display: flex; gap: .75rem; align-items: baseline; flex-wrap: wrap; }
+  .path { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin: 0 0 .75rem; }
+  .path[open] { border-color: var(--rule); }
+  .path summary {
+    display: flex; align-items: center; gap: 1rem; padding: 1rem 1.3rem; cursor: pointer;
+    list-style: none; border-radius: 12px;
+  }
+  .path summary::-webkit-details-marker { display: none; }
+  .path summary:hover h3 { color: var(--amber-text); }
+  .path summary h3 { flex: 1; margin: 0; font-size: 1.3rem; }
+  .path .count { color: var(--muted); font-size: .9rem; white-space: nowrap; }
+  .path summary::after {
+    content: ""; flex: 0 0 auto; width: .6rem; height: .6rem; margin: 0 .25rem .25rem .25rem;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg);
+  }
+  .path[open] summary::after { margin: .25rem .25rem 0 .25rem; transform: rotate(-135deg); }
+  .path-body { padding: .25rem 1.3rem 1.2rem; }
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: .75rem; }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: auto 1fr; gap: .75rem; align-items: start; }
   .steps li::before {
-    content: counter(step); flex: 0 0 auto; width: 1.7rem; height: 1.7rem; border-radius: 50%;
-    display: inline-grid; place-items: center; background: var(--btn-bg); color: var(--btn-fg);
+    content: counter(step); width: 1.7rem; height: 1.7rem; border-radius: 50%;
+    display: grid; place-items: center; background: var(--btn-bg); color: var(--btn-fg);
     font-size: .85rem; font-weight: 700;
   }
+  .step-body { min-width: 0; line-height: 1.9; }
   .steps .why { color: var(--muted); }
 
   .error { border: 1px solid var(--amber); border-radius: var(--radius); padding: 1rem; background: var(--surface); }
@@ -587,7 +602,7 @@
   <section id="percorsi" aria-labelledby="h-percorsi">
     <div class="wrap">
       <h2 id="h-percorsi">Percorsi guidati</h2>
-      <p class="lead">Sequenze consigliate di reperti, per chi preferisce non scegliere da solo.</p>
+      <p class="lead">Sequenze consigliate di reperti, per chi preferisce non scegliere da solo. Apri un percorso per vederne le tappe.</p>
       <div id="percorsi-list"></div>
     </div>
   </section>
@@ -865,15 +880,37 @@
     var container = document.getElementById("percorsi-list");
     (data.percorsi || []).forEach(function (p) {
       var ol = el("ol", { "class": "steps" });
+      var n = 0;
       p.tappe.forEach(function (t) {
         var r = byId[t.reperto];
         if (!r) return;
-        var li = el("li", null, [el("a", { "class": "chip", href: "#" + r.id, text: r.nome_comune || r.nome })]);
-        if (t.motivo) li.appendChild(el("span", { "class": "why", text: t.motivo }));
-        ol.appendChild(li);
+        n++;
+        var body = el("div", { "class": "step-body" }, [
+          el("a", { "class": "chip", href: "#" + r.id, text: r.nome_comune || r.nome })
+        ]);
+        if (t.motivo) {
+          body.appendChild(document.createTextNode(" "));
+          body.appendChild(el("span", { "class": "why", text: t.motivo }));
+        }
+        ol.appendChild(el("li", null, [body]));
       });
-      container.appendChild(el("div", { "class": "path" }, [el("h3", { text: p.titolo }), ol]));
+      container.appendChild(el("details", { "class": "path", id: "percorso-" + p.id }, [
+        el("summary", null, [
+          el("h3", { text: p.titolo }),
+          el("span", { "class": "count", text: n + (n === 1 ? " tappa" : " tappe") })
+        ]),
+        el("div", { "class": "path-body" }, [ol])
+      ]));
     });
+    openFromHash();
+  }
+
+  /* Se l'indirizzo punta a un percorso (#percorso-...), lo apre. */
+  function openFromHash() {
+    var h = decodeURIComponent(location.hash.slice(1));
+    if (!h) return;
+    var t = document.getElementById(h);
+    if (t && t.tagName === "DETAILS") { t.open = true; t.scrollIntoView(); }
   }
 
   /* ---------- avvio ---------- */

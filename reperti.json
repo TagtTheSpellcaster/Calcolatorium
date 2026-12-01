@@ -343,7 +343,7 @@
   "percorsi": [
     {
       "id": "dalla-pascalina-al-computer",
-      "titolo": "Dalla Pascalina al computer (bozza)",
+      "titolo": "Dalla Pascalina al computer",
       "da_verificare": ["motivi in bozza: controllare le affermazioni storiche e la corrispondenza con i contenuti delle app"],
       "tappe": [
         { "reperto": "pascalina", "motivo": "Si comincia da una macchina a ruote dentate che somma e sottrae, con il riporto eseguito dal meccanismo." },
@@ -357,7 +357,7 @@
     },
     {
       "id": "calcolare-con-gli-ingranaggi",
-      "titolo": "Calcolare con gli ingranaggi (bozza)",
+      "titolo": "Calcolare con gli ingranaggi",
       "da_verificare": ["motivi in bozza: controllare le affermazioni storiche e la corrispondenza con i contenuti delle app"],
       "tappe": [
         { "reperto": "antikythera", "motivo": "Un meccanismo a ruote dentate dell'antichità che calcola posizioni astronomiche e cicli del calendario." },
@@ -368,7 +368,7 @@
     },
     {
       "id": "programmare-prima-dei-computer",
-      "titolo": "Programmare prima dei computer (bozza)",
+      "titolo": "Programmare prima dei computer",
       "da_verificare": ["motivi in bozza: controllare le affermazioni storiche e la corrispondenza con i contenuti delle app", "aggiungere il Telaio Jacquard all'inizio quando sarà online"],
       "tappe": [
         { "reperto": "analytica", "motivo": "Babbage progetta una macchina comandata da schede perforate: il programma si separa dalla macchina." },
@@ -378,7 +378,7 @@
     },
     {
       "id": "algoritmi-e-regole-semplici",
-      "titolo": "Algoritmi e regole semplici (bozza)",
+      "titolo": "Algoritmi e regole semplici",
       "da_verificare": ["motivi in bozza: controllare le affermazioni storiche e la corrispondenza con i contenuti delle app"],
       "tappe": [
         { "reperto": "automaton-analyticum", "motivo": "Si parte da una sequenza di istruzioni: un algoritmo in forma di schede." },
@@ -390,7 +390,7 @@
     },
     {
       "id": "segreti-e-cifrari",
-      "titolo": "Segreti e cifrari (bozza)",
+      "titolo": "Segreti e cifrari",
       "da_verificare": ["motivi in bozza: controllare le affermazioni storiche e la corrispondenza con i contenuti delle app"],
       "tappe": [
         { "reperto": "scriptorium", "motivo": "Si parte dai sistemi di cifratura classici, per capire come si nasconde un messaggio e come si prova a leggerlo." },
