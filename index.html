@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcolatorium · Museo interattivo del calcolo</title>
+<meta name="description" content="Museo interattivo del calcolo: emulatori e simulatori didattici, dalla Pascalina al computer a 8 bit, pensati per l'uso a scuola.">
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --surface: #ffffff;
+    --text: #1f1d1a;
+    --muted: #5a554d;
+    --line: #d8d3c8;
+    --accent: #7a3e12;
+    --accent-text: #ffffff;
+    --focus: #0b57d0;
+    --radius: 6px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17160f;
+      --surface: #201e17;
+      --text: #ece8de;
+      --muted: #b0aa9c;
+      --line: #3a372c;
+      --accent: #d9955a;
+      --accent-text: #17160f;
+      --focus: #8ab4f8;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 1rem; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  h1, h2, h3 { font-family: "Iowan Old Style", Georgia, "Times New Roman", serif; line-height: 1.25; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .skip {
+    position: absolute; left: -999px; top: 0;
+    background: var(--surface); color: var(--text); padding: .5rem 1rem; z-index: 10;
+  }
+  .skip:focus { left: 0; }
+  .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
+  .vh {
+    position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+
+  header.site { border-bottom: 1px solid var(--line); padding: 2.5rem 0 2rem; }
+  header.site h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: .01em; }
+  header.site .sub { margin: .25rem 0 0; color: var(--muted); font-size: 1.15rem; }
+  header.site .intro { max-width: 42rem; margin: 1.25rem 0 0; }
+  nav.main ul { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding: 0; margin: 1.25rem 0 0; }
+
+  section { padding: 2rem 0 .5rem; }
+  section > .wrap > h2 { margin: 0 0 .25rem; font-size: 1.6rem; }
+  .lead { color: var(--muted); margin: 0 0 1.25rem; max-width: 46rem; }
+
+  /* Cronologia */
+  .timeline { overflow-x: auto; padding-bottom: .75rem; }
+  .timeline ol {
+    list-style: none; margin: 0; padding: 1.25rem 0 0; display: flex; gap: 0; min-width: max-content;
+    border-top: 2px solid var(--line);
+  }
+  .timeline li { position: relative; padding: 0 1.5rem 0 0; max-width: 11rem; }
+  .timeline li::before {
+    content: ""; position: absolute; top: -1.6rem; left: 0;
+    width: 12px; height: 12px; border-radius: 50%; background: var(--accent);
+  }
+  .timeline .y { display: block; font-weight: 600; font-size: .9rem; color: var(--muted); }
+  .timeline a { display: block; font-size: .95rem; line-height: 1.3; }
+
+  /* Sale e schede */
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1rem 1.1rem 1.1rem; display: flex; flex-direction: column; height: 100%;
+  }
+  .card:target { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .card h3 { margin: 0; font-size: 1.2rem; }
+  .card .comune { margin: .1rem 0 0; color: var(--muted); font-size: .95rem; }
+  .card .anno { margin: .6rem 0 0; font-size: .9rem; font-weight: 600; }
+  .card .descr { margin: .5rem 0 0; flex: 1; }
+  .card dl { margin: .75rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: .15rem .75rem; font-size: .9rem; }
+  .card dt { color: var(--muted); }
+  .card dd { margin: 0; }
+  .card .see { margin: .75rem 0 0; font-size: .9rem; }
+  .card .actions { margin-top: 1rem; }
+  .btn {
+    display: inline-block; padding: .5rem 1rem; border-radius: var(--radius);
+    background: var(--accent); color: var(--accent-text); text-decoration: none; font-weight: 600;
+  }
+  .btn:hover { filter: brightness(1.1); }
+  .badge {
+    display: inline-block; padding: .25rem .7rem; border: 1px dashed var(--muted);
+    border-radius: 999px; color: var(--muted); font-size: .9rem;
+  }
+
+  /* Percorsi */
+  .path { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.25rem; margin: 0 0 1rem; }
+  .path h3 { margin: 0 0 .5rem; font-size: 1.2rem; }
+  .path ol { margin: 0; padding-left: 1.4rem; }
+  .path li { margin: .2rem 0; }
+  .path .why { color: var(--muted); }
+
+  .error { border: 1px solid var(--accent); border-radius: var(--radius); padding: 1rem; background: var(--surface); }
+
+  footer.site { margin-top: 3rem; border-top: 1px solid var(--line); padding: 1.5rem 0 3rem; color: var(--muted); font-size: .95rem; }
+  footer.site p { margin: .3rem 0; max-width: 46rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenuto">Vai al contenuto</a>
+
+<header class="site">
+  <div class="wrap">
+    <h1 id="titolo">Calcolatorium</h1>
+    <p class="sub" id="sottotitolo">Museo interattivo del calcolo</p>
+    <p class="intro">
+      Una raccolta di macchine da calcolo, ricostruite per essere usate e non solo guardate:
+      dalla Pascalina al computer a 8 bit, passando per Babbage, Turing e Enigma.
+      Ogni reperto si apre nel browser e include, dove previsto, spiegazioni ed esercizi.
+    </p>
+    <nav class="main" aria-label="Sezioni della pagina">
+      <ul>
+        <li><a href="#cronologia">Cronologia</a></li>
+        <li><a href="#sale">Le sale</a></li>
+        <li><a href="#percorsi">Percorsi guidati</a></li>
+        <li><a href="#scuola">Per la scuola</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenuto">
+  <noscript>
+    <div class="wrap"><p class="error">Questa pagina richiede JavaScript per caricare l'elenco dei reperti.</p></div>
+  </noscript>
+  <div id="errore" class="wrap" hidden></div>
+
+  <section id="cronologia" aria-labelledby="h-cronologia">
+    <div class="wrap">
+      <h2 id="h-cronologia">Cronologia</h2>
+      <p class="lead">I reperti in ordine di data. Le date sono indicative: i dettagli sono nella scheda di ciascun reperto.</p>
+      <div class="timeline" tabindex="0" role="region" aria-label="Cronologia dei reperti, scorribile in orizzontale">
+        <ol id="timeline-list"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="sale" aria-labelledby="h-sale">
+    <div class="wrap">
+      <h2 id="h-sale">Le sale</h2>
+      <p class="lead">I reperti sono raggruppati per tema. Tutte le applicazioni sono in italiano.</p>
+      <div id="sale-list"></div>
+    </div>
+  </section>
+
+  <section id="percorsi" aria-labelledby="h-percorsi">
+    <div class="wrap">
+      <h2 id="h-percorsi">Percorsi guidati</h2>
+      <p class="lead">Sequenze consigliate di reperti, per chi preferisce non scegliere da solo.</p>
+      <div id="percorsi-list"></div>
+    </div>
+  </section>
+
+  <section id="scuola" aria-labelledby="h-scuola">
+    <div class="wrap">
+      <h2 id="h-scuola">Per la scuola</h2>
+      <p class="lead">
+        Questa pagina non usa cookie, non richiede registrazione e non carica font o script da servizi esterni.
+        Schede per i docenti, fasce d'età e durate indicative saranno aggiunte reperto per reperto.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p id="nota-non-affiliazione"></p>
+    <p id="nota-licenza"></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        if (k === "text") node.textContent = attrs[k];
+        else node.setAttribute(k, attrs[k]);
+      });
+    }
+    (children || []).forEach(function (c) {
+      node.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+    });
+    return node;
+  }
+
+  function annoBreve(r) {
+    if (!r.anno) return "";
+    var m = r.anno.match(/^\d{4}(?:-\d{4})?/);
+    return m ? m[0] : r.anno.split(" (")[0];
+  }
+
+  function byAnno(a, b) {
+    var x = a.anno_ordinamento, y = b.anno_ordinamento;
+    if (x === null || x === undefined) return (y === null || y === undefined) ? 0 : 1;
+    if (y === null || y === undefined) return -1;
+    return x - y;
+  }
+
+  function showError(msg) {
+    var box = document.getElementById("errore");
+    box.hidden = false;
+    box.appendChild(el("p", { "class": "error", role: "alert", text: msg }));
+  }
+
+  function buildTimeline(reperti) {
+    var list = document.getElementById("timeline-list");
+    reperti.filter(function (r) { return r.anno_ordinamento !== null && r.anno_ordinamento !== undefined; })
+      .sort(byAnno)
+      .forEach(function (r) {
+        list.appendChild(el("li", null, [
+          el("span", { "class": "y", text: annoBreve(r) }),
+          el("a", { href: "#" + r.id, text: r.nome_comune || r.nome })
+        ]));
+      });
+  }
+
+  function buildCard(r, byId) {
+    var kids = [
+      el("h3", { text: r.nome }),
+      el("p", { "class": "comune", text: r.nome_comune || "" })
+    ];
+    if (r.anno) kids.push(el("p", { "class": "anno", text: r.anno }));
+    kids.push(el("p", { "class": "descr", text: r.descrizione_breve || "" }));
+
+    var meta = [];
+    if (r.fascia_eta) meta.push(["Età", r.fascia_eta]);
+    if (r.durata_minuti) meta.push(["Durata", r.durata_minuti + " minuti"]);
+    if (r.prerequisiti) meta.push(["Prerequisiti", r.prerequisiti]);
+    if (meta.length) {
+      var dl = el("dl");
+      meta.forEach(function (m) {
+        dl.appendChild(el("dt", { text: m[0] }));
+        dl.appendChild(el("dd", { text: m[1] }));
+      });
+      kids.push(dl);
+    }
+
+    var rel = (r.correlati || []).filter(function (id) { return byId[id]; });
+    if (rel.length) {
+      var see = el("p", { "class": "see" }, ["Vedi anche: "]);
+      rel.forEach(function (id, i) {
+        if (i) see.appendChild(document.createTextNode(", "));
+        see.appendChild(el("a", { href: "#" + id, text: byId[id].nome_comune || byId[id].nome }));
+      });
+      kids.push(see);
+    }
+
+    var actions = el("div", { "class": "actions" });
+    if (r.stato === "online" && r.url) {
+      actions.appendChild(el("a", {
+        "class": "btn", href: r.url, target: "_blank", rel: "noopener"
+      }, ["Apri", el("span", { "class": "vh", text: " " + r.nome + " (si apre in una nuova scheda)" })]));
+    } else {
+      actions.appendChild(el("span", { "class": "badge", text: "In arrivo" }));
+    }
+    kids.push(actions);
+
+    return el("li", null, [el("article", { "class": "card", id: r.id }, kids)]);
+  }
+
+  function buildSale(data, byId) {
+    var container = document.getElementById("sale-list");
+    data.sale.slice().sort(function (a, b) { return a.ordine - b.ordine; }).forEach(function (s) {
+      var items = data.reperti.filter(function (r) { return r.sala === s.id; }).sort(byAnno);
+      if (!items.length) return;
+      var hid = "sala-" + s.id;
+      var ul = el("ul", { "class": "cards" });
+      items.forEach(function (r) { ul.appendChild(buildCard(r, byId)); });
+      container.appendChild(el("section", { id: s.id, "aria-labelledby": hid }, [
+        el("h3", { id: hid, text: s.nome }), ul
+      ]));
+    });
+  }
+
+  function buildPercorsi(data, byId) {
+    var container = document.getElementById("percorsi-list");
+    (data.percorsi || []).forEach(function (p) {
+      var ol = el("ol");
+      p.tappe.forEach(function (t) {
+        var r = byId[t.reperto];
+        if (!r) return;
+        var li = el("li", null, [el("a", { href: "#" + r.id, text: r.nome_comune || r.nome })]);
+        if (t.motivo) li.appendChild(el("span", { "class": "why", text: " — " + t.motivo }));
+        ol.appendChild(li);
+      });
+      container.appendChild(el("div", { "class": "path" }, [el("h3", { text: p.titolo }), ol]));
+    });
+  }
+
+  function render(data) {
+    var m = data.museo || {};
+    if (m.titolo) document.getElementById("titolo").textContent = m.titolo;
+    if (m.sottotitolo) document.getElementById("sottotitolo").textContent = m.sottotitolo;
+    document.title = (m.titolo || "Museo") + (m.sottotitolo ? " · " + m.sottotitolo : "");
+    document.getElementById("nota-non-affiliazione").textContent = m.nota_non_affiliazione || "";
+
+    var lic = [];
+    if (m.licenza_codice) lic.push("Codice: " + m.licenza_codice);
+    if (m.licenza_contenuti) lic.push("Contenuti: " + m.licenza_contenuti);
+    document.getElementById("nota-licenza").textContent = lic.join(" · ");
+
+    var byId = {};
+    data.reperti.forEach(function (r) { byId[r.id] = r; });
+
+    buildTimeline(data.reperti);
+    buildSale(data, byId);
+    buildPercorsi(data, byId);
+  }
+
+  fetch("reperti.json")
+    .then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    })
+    .then(render)
+    .catch(function (err) {
+      showError("Impossibile caricare l'elenco dei reperti (" + err.message + ").");
+    });
+})();
+</script>
+</body>
+</html>
