@@ -88,7 +88,7 @@
     margin: 0; font-size: clamp(2.6rem, 8vw, 4.6rem); letter-spacing: .02em; font-weight: 700;
   }
   .hero .sub {
-    margin: .4rem 0 0; font-size: 1.2rem; color: #f2c185;
+    margin: .4rem 0 0; color: #f2c185;
     text-transform: uppercase; letter-spacing: .14em; font-size: .95rem; font-weight: 600;
   }
   .hero .intro { max-width: 40rem; margin: 1.5rem 0 0; font-size: 1.1rem; color: #d6e4f3; }
@@ -227,7 +227,6 @@
       radial-gradient(ellipse at 82% 18%, rgba(74, 128, 169, .24), transparent 34rem),
       linear-gradient(120deg, #0b1c2c 0%, #102d48 54%, #081725 100%);
   }
-  #sale.lab > .wrap::before { content: none; }
   #sale.lab .lab-intro {
     display: grid;
     grid-template-columns: minmax(17rem, .78fr) minmax(22rem, 1.22fr);
@@ -246,14 +245,6 @@
     box-shadow: 0 22px 55px rgba(0, 0, 0, .28), inset 0 0 0 5px rgba(255,255,255,.018);
   }
   #sale.lab .lab-copy { position: relative; z-index: 2; }
-  #sale.lab .lab-kicker {
-    margin: 0 0 1rem;
-    color: #e8bd7d;
-    font-size: .76rem;
-    font-weight: 800;
-    letter-spacing: .2em;
-    text-transform: uppercase;
-  }
   #sale.lab .lab-copy h2 {
     margin: 0;
     color: #fff8eb;
@@ -487,7 +478,7 @@
         <div class="lab-copy">
           <h2 id="h-sale">Le sale</h2>
           <p class="lead">Non limitarti a osservare: scegli una macchina, mettine alla prova il funzionamento e scopri come si è evoluta l’idea di calcolo.</p>
-          <p class="lab-instruction"><span class="lab-index">01</span> Scegli un reparto e comincia a esplorare.</p>
+          <p class="lab-instruction"><span class="lab-index">01</span> Scegli una sala e comincia a esplorare.</p>
         </div>
         <div class="lab-machine" aria-hidden="true">
           <svg viewBox="0 0 760 430" role="presentation" xmlns="http://www.w3.org/2000/svg">
@@ -578,7 +569,7 @@
           <span class="lab-stamp">LAB<br>01</span>
         </div>
       </div>
-      <nav class="lab-departments" id="lab-departments" aria-label="Accesso diretto ai reparti"></nav>
+      <nav class="lab-departments" id="lab-departments" aria-label="Accesso diretto alle sale"></nav>
       <div id="sale-list"></div>
     </div>
   </section>
