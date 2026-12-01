@@ -330,7 +330,7 @@
   #sale.lab .lab-circuit-layer path {
     fill: none;
     stroke: #c99a5c;
-    stroke-width: 2;
+    stroke-width: 4.5;
     stroke-linecap: round;
     stroke-linejoin: round;
     opacity: .78;
@@ -338,7 +338,7 @@
   }
   #sale.lab .lab-circuit-layer path.trace-highlight {
     stroke: #e5bd80;
-    stroke-width: 3.2;
+    stroke-width: 7;
     opacity: .22;
   }
   #sale.lab .lab-circuit-layer circle {
@@ -1086,38 +1086,70 @@
     layer.setAttribute("height", bounds.height);
     layer.replaceChildren();
 
-    var buttons = Array.from(nav.querySelectorAll("a"));
-    buttons.forEach(function (button, index) {
+    Array.from(nav.querySelectorAll("a")).forEach(function (button, index) {
       var targetId = decodeURIComponent(button.getAttribute("href").slice(1));
       var room = document.getElementById(targetId);
       if (!room) return;
       var header = room.querySelector("header");
-      if (!header) return;
+      var title = room.querySelector("header h3");
+      if (!header || !title) return;
+
       var b = button.getBoundingClientRect();
       var h = header.getBoundingClientRect();
+      var t = title.getBoundingClientRect();
+      var leftSide = index % 2 === 0;
       var sx = b.left + b.width / 2 - bounds.left;
       var sy = b.bottom - bounds.top;
-      var ex = h.left - bounds.left + 5;
-      var ey = h.top + Math.min(h.height / 2, 22) - bounds.top;
-      var laneX = 7 + index * 7;
-      var turnY = sy + 14 + index * 8;
-      var radius = 7;
-      var d = [
+      var laneX = leftSide ? 8 : bounds.width - 8;
+      var roomY = h.top - bounds.top + h.height / 2;
+      var edgeX = leftSide ? h.left - bounds.left + 3 : h.right - bounds.left - 3;
+      var titleTop = t.top - bounds.top - 9;
+      var titleBottom = t.bottom - bounds.top + 9;
+      var r = 13;
+      var escapeY = sy + 22 + (index % 3) * 9;
+      var titleX = leftSide ? t.left - bounds.left - 15 : t.right - bounds.left + 15;
+      var approachX = leftSide ? edgeX - 18 : edgeX + 18;
+
+      // Il tracciato scende lungo il bordo esterno, poi gira attorno al titolo
+      // e raggiunge la testata senza attraversare l'area delle schede.
+      var d = leftSide ? [
         "M", sx, sy,
-        "V", turnY - radius,
-        "Q", sx, turnY, sx - radius, turnY,
-        "H", laneX + radius,
-        "Q", laneX, turnY, laneX, turnY + radius,
-        "V", ey - radius,
-        "Q", laneX, ey, laneX + radius, ey,
-        "H", ex
+        "V", escapeY - r,
+        "Q", sx, escapeY, sx - r, escapeY,
+        "H", laneX + r,
+        "Q", laneX, escapeY, laneX, escapeY + r,
+        "V", titleTop - r,
+        "Q", laneX, titleTop, laneX + r, titleTop,
+        "H", titleX - r,
+        "Q", titleX, titleTop, titleX, titleTop + r,
+        "V", titleBottom - r,
+        "Q", titleX, titleBottom, titleX + r, titleBottom,
+        "H", approachX,
+        "Q", edgeX, titleBottom, edgeX, titleBottom - r,
+        "V", roomY
+      ].join(" ") : [
+        "M", sx, sy,
+        "V", escapeY - r,
+        "Q", sx, escapeY, sx + r, escapeY,
+        "H", laneX - r,
+        "Q", laneX, escapeY, laneX, escapeY + r,
+        "V", titleTop - r,
+        "Q", laneX, titleTop, laneX - r, titleTop,
+        "H", titleX + r,
+        "Q", titleX, titleTop, titleX, titleTop + r,
+        "V", titleBottom - r,
+        "Q", titleX, titleBottom, titleX - r, titleBottom,
+        "H", approachX,
+        "Q", edgeX, titleBottom, edgeX, titleBottom - r,
+        "V", roomY
       ].join(" ");
+
       layer.appendChild(node("path", { d: d, "class": "trace-highlight" }));
       layer.appendChild(node("path", { d: d }));
-      layer.appendChild(node("circle", { cx: sx, cy: sy, r: 5 }));
-      layer.appendChild(node("circle", { cx: sx, cy: sy, r: 1.8, "class": "via-core" }));
-      layer.appendChild(node("circle", { cx: ex, cy: ey, r: 5 }));
-      layer.appendChild(node("circle", { cx: ex, cy: ey, r: 1.8, "class": "via-core" }));
+      layer.appendChild(node("circle", { cx: sx, cy: sy, r: 6 }));
+      layer.appendChild(node("circle", { cx: sx, cy: sy, r: 2.2, "class": "via-core" }));
+      layer.appendChild(node("circle", { cx: edgeX, cy: roomY, r: 6 }));
+      layer.appendChild(node("circle", { cx: edgeX, cy: roomY, r: 2.2, "class": "via-core" }));
     });
   }
   draw();
