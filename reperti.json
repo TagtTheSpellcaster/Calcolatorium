@@ -344,14 +344,57 @@
     {
       "id": "dalla-pascalina-al-computer",
       "titolo": "Dalla Pascalina al computer (bozza)",
+      "da_verificare": ["motivi in bozza: controllare le affermazioni storiche e la corrispondenza con i contenuti delle app"],
       "tappe": [
-        { "reperto": "pascalina", "motivo": null },
-        { "reperto": "leibniz", "motivo": null },
-        { "reperto": "differenziale", "motivo": null },
-        { "reperto": "analytica", "motivo": null },
-        { "reperto": "turing", "motivo": null },
-        { "reperto": "omino", "motivo": null },
-        { "reperto": "byte8", "motivo": null }
+        { "reperto": "pascalina", "motivo": "Si comincia da una macchina a ruote dentate che somma e sottrae, con il riporto eseguito dal meccanismo." },
+        { "reperto": "leibniz", "motivo": "Si aggiungono moltiplicazione e divisione, con un meccanismo diverso." },
+        { "reperto": "differenziale", "motivo": "Il calcolo meccanico diventa produzione di intere tabelle numeriche col metodo delle differenze." },
+        { "reperto": "analytica", "motivo": "Da una macchina per un solo tipo di calcolo a un progetto programmabile: memoria, unità di calcolo e istruzioni su schede perforate." },
+        { "reperto": "turing", "motivo": "Nel 1936 Turing definisce in astratto che cosa significa calcolare, indipendentemente dalla macchina fisica." },
+        { "reperto": "omino", "motivo": "Un modello didattico di computer a programma memorizzato: istruzioni e dati condividono la stessa memoria." },
+        { "reperto": "byte8", "motivo": "Un computer a 8 bit simulato, più vicino ai microcomputer reali, su cui scrivere programmi più lunghi." }
+      ]
+    },
+    {
+      "id": "calcolare-con-gli-ingranaggi",
+      "titolo": "Calcolare con gli ingranaggi (bozza)",
+      "da_verificare": ["motivi in bozza: controllare le affermazioni storiche e la corrispondenza con i contenuti delle app"],
+      "tappe": [
+        { "reperto": "antikythera", "motivo": "Un meccanismo a ruote dentate dell'antichità che calcola posizioni astronomiche e cicli del calendario." },
+        { "reperto": "pascalina", "motivo": "Molti secoli dopo, una macchina a ruote dentate per l'aritmetica, con il riporto automatico." },
+        { "reperto": "leibniz", "motivo": "Si aggiungono moltiplicazione e divisione." },
+        { "reperto": "differenziale", "motivo": "La macchina non esegue più un calcolo alla volta ma ripete da sola lo stesso procedimento per produrre tabelle." }
+      ]
+    },
+    {
+      "id": "programmare-prima-dei-computer",
+      "titolo": "Programmare prima dei computer (bozza)",
+      "da_verificare": ["motivi in bozza: controllare le affermazioni storiche e la corrispondenza con i contenuti delle app", "aggiungere il Telaio Jacquard all'inizio quando sarà online"],
+      "tappe": [
+        { "reperto": "analytica", "motivo": "Babbage progetta una macchina comandata da schede perforate: il programma si separa dalla macchina." },
+        { "reperto": "automaton-analyticum", "motivo": "Si prova in prima persona: una fila di schede guida un automa, e l'ordine delle istruzioni decide il risultato." },
+        { "reperto": "calamus", "motivo": "Le istruzioni diventano testo: un programma Logo descrive il disegno che l'automa traccia." }
+      ]
+    },
+    {
+      "id": "algoritmi-e-regole-semplici",
+      "titolo": "Algoritmi e regole semplici (bozza)",
+      "da_verificare": ["motivi in bozza: controllare le affermazioni storiche e la corrispondenza con i contenuti delle app"],
+      "tappe": [
+        { "reperto": "automaton-analyticum", "motivo": "Si parte da una sequenza di istruzioni: un algoritmo in forma di schede." },
+        { "reperto": "calamus", "motivo": "Un linguaggio di programmazione per descrivere figure con pochi comandi." },
+        { "reperto": "apparatus-tricolumnis", "motivo": "La Torre di Hanoi mostra la ricorsione: un problema si risolve riducendolo a una versione più piccola di sé." },
+        { "reperto": "formica-langton", "motivo": "Una regola semplicissima, applicata passo dopo passo, produce un comportamento complesso." },
+        { "reperto": "ludus-vitae", "motivo": "Con regole locali altrettanto semplici, un'intera popolazione di cellule evolve in modi difficili da prevedere." }
+      ]
+    },
+    {
+      "id": "segreti-e-cifrari",
+      "titolo": "Segreti e cifrari (bozza)",
+      "da_verificare": ["motivi in bozza: controllare le affermazioni storiche e la corrispondenza con i contenuti delle app"],
+      "tappe": [
+        { "reperto": "scriptorium", "motivo": "Si parte dai sistemi di cifratura classici, per capire come si nasconde un messaggio e come si prova a leggerlo." },
+        { "reperto": "enigma", "motivo": "La cifratura diventa meccanica: i rotori cambiano la sostituzione a ogni lettera battuta." }
       ]
     }
   ]
