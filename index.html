@@ -332,6 +332,7 @@
     color: #e2b778;
     font: 700 .7rem/1 system-ui,sans-serif;
     letter-spacing: .14em;
+    text-transform: uppercase;
   }
   #sale.lab .lab-departments a:hover {
     color: #fff;
@@ -822,7 +823,7 @@
       var hasItems = data.reperti.some(function (r) { return r.sala === s.id; });
       if (!hasItems) return;
       nav.appendChild(el("a", { href: "#" + s.id, "data-sala": s.id }, [
-        el("span", { text: (s.ordine < 10 ? "0" : "") + s.ordine }),
+        el("span", { text: "Sala " + roman(s.ordine) }),
         " " + (s.nome_breve || s.nome)
       ]));
     });
