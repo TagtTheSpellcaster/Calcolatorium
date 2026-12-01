@@ -215,218 +215,53 @@
   footer.site { margin-top: 3rem; border-top: 1px solid var(--line); padding: 1.5rem 0 3rem; color: var(--muted); font-size: .95rem; }
   footer.site p { margin: .3rem 0; max-width: 46rem; }
 
-
-
-  /* ---------- Tavole tecniche: dissolvenza incrociata ---------- */
-  #sale.lab .lab-machine {
+  /* Tavole delle sale: dimensioni contenute, senza intervenire sulle schede */
+  #sale .lab-machine {
     position: relative;
-    width: 100%;
-    aspect-ratio: 760 / 430;
-    min-width: 0;
-    transform: translateX(1.5rem) scale(1.08);
-    transform-origin: center;
+    width: min(100%, 34rem);
+    height: 12rem;
+    margin: 1rem 0 .75rem;
     overflow: hidden;
+    background: var(--blue-deep);
+    border: 1px solid #315675;
+    border-bottom: 3px solid var(--amber);
   }
-  #sale.lab .lab-slide {
+  #sale .lab-slide {
     position: absolute;
     inset: 0;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 1.8s ease-in-out, visibility 0s linear 1.8s;
-    pointer-events: none;
+    display: none;
   }
-  #sale.lab .lab-slide.is-active {
-    opacity: 1;
-    visibility: visible;
-    transition: opacity 1.8s ease-in-out;
-  }
-  #sale.lab .lab-slide svg {
+  #sale .lab-slide.is-active { display: block; }
+  #sale .lab-slide svg {
     display: block;
     width: 100%;
     height: 100%;
-    overflow: visible;
   }
-  #sale.lab .lab-slide .lab-stamp {
-    position: absolute;
-    right: 3%;
-    bottom: 4%;
-    display: grid;
-    place-items: center;
-    width: 3.8rem;
-    height: 3.8rem;
-    border: 2px solid rgba(231, 190, 133, .8);
-    border-radius: 50%;
-    color: #e9c18a;
-    background: rgba(8, 25, 40, .85);
-    font: 800 .7rem/1.1 system-ui,sans-serif;
-    letter-spacing: .08em;
-    text-align: center;
-    transform: rotate(12deg);
-  }
-  @media (max-width: 58rem) {
-  }
-  @media (max-width: 42rem) {
-    #sale.lab .lab-machine {
-      width: 115%;
-      margin-left: -7%;
-      transform: none;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    #sale.lab .lab-slide,
-    #sale.lab .lab-slide.is-active {
-      transition: none;
-    }
-  }
-
-  /* ---------- Laboratorio: ingresso illustrato ---------- */
-  #sale.lab {
-    padding-top: 2.5rem;
-    padding-bottom: 4rem;
-    background: var(--bg);
-  }
-  #sale.lab > .wrap::before { content: none; }
-  #sale.lab .lab-intro {
-    display: grid;
-    grid-template-columns: minmax(17rem, .78fr) minmax(22rem, 1.22fr);
-    align-items: center;
-    gap: clamp(1.5rem, 4vw, 4rem);
-    min-height: 23rem;
-    padding: clamp(1.3rem, 3vw, 2.5rem);
-    overflow: hidden;
-    position: relative;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--surface);
-    box-shadow: 0 8px 24px rgba(29, 27, 24, .08);
-  }
-  #sale.lab .lab-copy { position: relative; z-index: 2; }
-  #sale.lab .lab-kicker {
-    margin: 0 0 1rem;
-    color: var(--amber-text);
-    font-size: .76rem;
-    font-weight: 800;
-    letter-spacing: .2em;
-    text-transform: uppercase;
-  }
-  #sale.lab .lab-copy h2 {
-    margin: 0;
-    color: var(--text);
-    font-size: clamp(2.6rem, 5vw, 4.2rem);
-    line-height: 1;
-    letter-spacing: -.025em;
-  }
-  #sale.lab .lab-copy .lead {
-    max-width: 29rem;
-    margin: 1.2rem 0 1.5rem;
-    color: var(--muted);
-    font-size: 1.08rem;
-    line-height: 1.65;
-  }
-  #sale.lab .lab-instruction {
+  #sale .lab-slide .lab-stamp { display: none; }
+  #sale .lab-departments {
     display: flex;
-    align-items: center;
-    gap: .75rem;
-    margin: 0;
-    color: var(--muted);
-    font-size: .92rem;
-    font-weight: 650;
-  }
-  #sale.lab .lab-index {
-    display: inline-grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    border: 1px solid var(--rule);
-    border-radius: 50%;
-    color: var(--amber-text);
-    font-size: .72rem;
-    letter-spacing: .04em;
-  }
-  #sale.lab .lab-departments {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: .65rem;
-    margin: 1rem 0 3rem;
-  }
-  #sale.lab .lab-departments a {
-    display: flex;
-    flex-direction: column;
-    gap: .55rem;
-    min-height: 5.2rem;
-    padding: .85rem .95rem;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    color: var(--text);
-    background: var(--surface);
-    font-size: .86rem;
-    font-weight: 650;
-    line-height: 1.3;
-    transition: background .16s ease, border-color .16s ease, transform .16s ease;
-  }
-  #sale.lab .lab-departments a span {
-    color: var(--amber-text);
-    font: 700 .7rem/1 system-ui,sans-serif;
-    letter-spacing: .14em;
-  }
-  #sale.lab .lab-departments a:hover {
-    color: var(--text);
-    background: color-mix(in srgb, var(--amber) 9%, var(--surface));
-    border-color: var(--amber);
-    transform: translateY(-2px);
-  }
-  #sale.lab .room {
-    padding-top: 1.8rem;
-    margin-top: 2.5rem;
-    border-top: 1px solid var(--line);
-  }
-  #sale.lab .room header {
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
     flex-wrap: wrap;
+    gap: .5rem;
+    margin: .5rem 0 1.5rem;
   }
-  #sale.lab .room .eyebrow {
-    padding: .28rem .65rem;
-    border: 1px solid var(--rule);
-    border-radius: 3px;
-    color: var(--amber-text);
-    font-size: .72rem;
+  #sale .lab-departments a {
+    display: inline-block;
+    padding: .35rem .8rem;
+    border: 1px solid #315675;
+    border-radius: 999px;
+    color: #fff;
+    background: var(--blue-deep);
+    font-size: .88rem;
+    line-height: 1.35;
   }
-  #sale.lab .room h3 {
-    color: var(--text);
-    font-size: clamp(1.5rem, 3vw, 2rem);
-  }
-  #sale.lab .card {
-    box-shadow: 0 12px 30px rgba(0, 0, 0, .28);
-  }
-  @media (max-width: 58rem) {
-    #sale.lab .lab-intro {
-      grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-      gap: 1rem;
-    }
-    #sale.lab .lab-departments { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #sale .lab-departments a:hover,
+  #sale .lab-departments a:focus-visible {
+    color: #fff;
+    background: #244969;
+    border-color: var(--blue-line);
   }
   @media (max-width: 42rem) {
-    #sale.lab .lab-intro {
-      grid-template-columns: 1fr;
-      gap: .5rem;
-      padding: 1.4rem 1.2rem .8rem;
-    }
-    #sale.lab .lab-copy h2 { font-size: 2.8rem; }
-    #sale.lab .lab-copy .lead { margin-bottom: 1rem; }
-    #sale.lab .lab-slide .lab-stamp { width: 3rem; height: 3rem; font-size: .6rem; }
-    #sale.lab .lab-departments {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      margin-bottom: 2rem;
-    }
-    #sale.lab .lab-departments a:last-child { grid-column: 1 / -1; }
-    #sale.lab .room header { display: block; }
-    #sale.lab .room h3 { margin-top: .55rem; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    #sale.lab .lab-departments a { transition: none; }
-    #sale.lab .lab-departments a:hover { transform: none; }
+    #sale .lab-machine { height: 9rem; }
   }
 
 </style>
@@ -483,253 +318,246 @@
     </div>
   </section>
 
-  <section id="sale" class="lab" aria-labelledby="h-sale">
+  <section id="sale" aria-labelledby="h-sale">
     <div class="wrap">
-      <div class="lab-intro">
-        <div class="lab-copy">
-          <p class="lab-kicker">Officina di meccanica e computazione</p>
-          <h2 id="h-sale">Le sale</h2>
-          <p class="lead">Non limitarti a osservare: scegli una macchina, mettine alla prova il funzionamento e scopri come si è evoluta l’idea di calcolo.</p>
-          <p class="lab-instruction"><span class="lab-index">01</span> Scegli un reparto e comincia a esplorare.</p>
-        </div>
-        <div class="lab-machine" aria-label="Tavole tecniche delle cinque sale">
-  <div class="lab-slide is-active" data-plate="0" aria-hidden="false">
-<svg viewBox="0 0 760 430" role="presentation" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="machineMetal" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#f0d7a8"/>
-                <stop offset=".48" stop-color="#b98a50"/>
-                <stop offset="1" stop-color="#73502f"/>
-              </linearGradient>
-              <linearGradient id="machineDark" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#244969"/>
-                <stop offset="1" stop-color="#0a1b2b"/>
-              </linearGradient>
-              <pattern id="machineGrid" width="18" height="18" patternUnits="userSpaceOnUse">
-                <path d="M18 0H0V18" fill="none" stroke="#a9c5dc" stroke-opacity=".15" stroke-width="1"/>
-              </pattern>
-              <filter id="machineShadow" x="-30%" y="-30%" width="160%" height="170%">
-                <feGaussianBlur in="SourceAlpha" stdDeviation="9"/>
-                <feOffset dy="9"/>
-                <feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer>
-                <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
-              <g id="gearLarge" fill="none" stroke="url(#machineMetal)" stroke-width="5">
-                <circle r="91"/>
-                <circle r="75" stroke-dasharray="3 7" stroke-width="2"/>
-                <circle r="25" stroke-width="7"/>
-                <circle r="9" fill="#d6b17b" stroke-width="3"/>
-                <path d="M0-75V-25M0 25V75M-75 0H-25M25 0H75M-53-53L-18-18M18 18L53 53M53-53L18-18M-18 18L-53 53" stroke-width="7"/>
-                <path d="M-9-100H9V-83H-9ZM-9 83H9V100H-9ZM-100-9H-83V9H-100ZM83-9H100V9H83Z" fill="#b98a50"/>
-              </g>
-              <g id="gearSmall" fill="none" stroke="#c9a16a" stroke-width="4">
-                <circle r="48"/><circle r="35" stroke-dasharray="2 5" stroke-width="2"/>
-                <circle r="12" stroke-width="5"/>
-                <path d="M0-35V-12M0 12V35M-35 0H-12M12 0H35M-25-25L-9-9M9 9L25 25M25-25L9-9M-9 9L-25 25" stroke-width="5"/>
-              </g>
-            </defs>
-            <rect x="18" y="18" width="724" height="394" rx="8" fill="url(#machineGrid)" stroke="#9bbbd5" stroke-opacity=".35"/>
-            <g stroke="#a9c5dc" stroke-opacity=".45" fill="none" stroke-width="1.5">
-              <path d="M38 66H722M38 366H722M90 36V394M670 36V394" stroke-dasharray="5 7"/>
-              <circle cx="380" cy="210" r="172" stroke-dasharray="2 9"/>
-              <circle cx="380" cy="210" r="151"/>
-              <path d="M380 28V392M198 210H562" stroke-dasharray="12 5 2 5"/>
-              <path d="M120 83L216 130M642 88L544 132M122 337L216 292M642 337L544 292"/>
-            </g>
-            <g filter="url(#machineShadow)">
-              <path d="M192 152Q192 132 212 132H548Q568 132 568 152V312Q568 332 548 332H212Q192 332 192 312Z" fill="url(#machineDark)" stroke="#d0aa72" stroke-width="4"/>
-              <path d="M215 153H545V292H215Z" fill="#0c2032" stroke="#8daec8" stroke-opacity=".7" stroke-width="2"/>
-              <path d="M229 174H531V207H229Z" fill="#d9c49e" stroke="#f0d7a8" stroke-width="2"/>
-              <g fill="#283a49" stroke="#8d704b" stroke-width="2">
-                <rect x="244" y="182" width="39" height="17" rx="3"/><rect x="291" y="182" width="39" height="17" rx="3"/>
-                <rect x="338" y="182" width="39" height="17" rx="3"/><rect x="385" y="182" width="39" height="17" rx="3"/>
-                <rect x="432" y="182" width="39" height="17" rx="3"/><rect x="479" y="182" width="39" height="17" rx="3"/>
-              </g>
-              <g fill="#e7c58d" font-family="Georgia,serif" font-size="12" text-anchor="middle">
-                <text x="263" y="195">0</text><text x="310" y="195">1</text><text x="357" y="195">2</text>
-                <text x="404" y="195">3</text><text x="451" y="195">4</text><text x="498" y="195">5</text>
-              </g>
-              <g transform="translate(292 263) scale(.72)"><use href="#gearLarge"/></g>
-              <g transform="translate(435 263) scale(.5)"><use href="#gearSmall"/></g>
-              <path d="M235 224H265M463 224H520M235 304H520" stroke="#d4b17d" stroke-opacity=".7" stroke-width="2"/>
-              <circle cx="235" cy="224" r="5" fill="#d4b17d"/><circle cx="520" cy="224" r="5" fill="#d4b17d"/>
-              <path d="M192 346H568L548 374H212Z" fill="#142b40" stroke="#c39a63" stroke-width="3"/>
-              <path d="M232 374V389M528 374V389" stroke="#c39a63" stroke-width="8"/>
-            </g>
-            <g transform="translate(116 116)">
-              <circle r="34" fill="#102b45" stroke="#d4b17d" stroke-width="3"/>
-              <circle r="25" fill="none" stroke="#9bbbd5" stroke-width="1.5" stroke-dasharray="3 4"/>
-              <path d="M0-21V-9M0 9V21M-21 0H-9M9 0H21" stroke="#d4b17d" stroke-width="3"/>
-              <circle r="5" fill="#d4b17d"/>
-            </g>
-            <g transform="translate(644 296)">
-              <circle r="27" fill="#102b45" stroke="#d4b17d" stroke-width="3"/>
-              <path d="M0-18V-7M0 7V18M-18 0H-7M7 0H18" stroke="#d4b17d" stroke-width="2.5"/>
-              <circle r="4" fill="#d4b17d"/>
-            </g>
-            <g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="11" letter-spacing="2">
-              <text x="38" y="52">TAVOLA 01 / CALCOLO MECCANICO</text>
-              <text x="570" y="392">FIG. A — 1642 / ∞</text>
-            </g>
-            <g stroke="#e6bf87" stroke-width="1.5" fill="none">
-              <path d="M147 116H182L218 147"/><path d="M644 258V231L567 194"/>
-              <path d="M292 352V390H252"/>
-            </g>
-            <g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="10">
-              <text x="38" y="108">TRASMISSIONE</text><text x="612" y="220">REGISTRI</text><text x="174" y="402">RUOTE DENTATE</text>
-            </g>
-          </svg>
-<span class="lab-stamp">LAB<br>01</span>
-</div>
-  <div class="lab-slide" data-plate="1" aria-hidden="true">
-<svg viewBox="0 0 760 430" role="presentation" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <pattern id="p2grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#a9c5dc" stroke-opacity=".15"/></pattern>
-    <linearGradient id="p2brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0d7a8"/><stop offset=".5" stop-color="#b98a50"/><stop offset="1" stop-color="#73502f"/></linearGradient>
-  </defs>
-  <rect x="18" y="18" width="724" height="394" rx="8" fill="url(#p2grid)" stroke="#9bbbd5" stroke-opacity=".35"/>
-  <g fill="none" stroke="#a9c5dc" stroke-opacity=".4">
-    <path d="M38 66H722M38 366H722M90 36V394M670 36V394" stroke-dasharray="5 7"/>
-    <path d="M380 38V390M60 215H700" stroke-dasharray="12 5 2 5"/>
-    <rect x="95" y="105" width="570" height="230" rx="4"/>
-  </g>
-  <g stroke="url(#p2brass)" stroke-width="4" fill="#102b45">
-    <path d="M130 142H630V304H130Z"/>
-    <path d="M155 165H605V281H155Z" stroke-width="2"/>
-    <path d="M185 188H575V256H185Z" stroke-width="2"/>
-  </g>
-  <g fill="#e5c28d" stroke="#b98a50" stroke-width="2">
-    <rect x="202" y="199" width="38" height="46" rx="3"/><rect x="248" y="199" width="38" height="46" rx="3"/>
-    <rect x="294" y="199" width="38" height="46" rx="3"/><rect x="340" y="199" width="38" height="46" rx="3"/>
-    <rect x="386" y="199" width="38" height="46" rx="3"/><rect x="432" y="199" width="38" height="46" rx="3"/>
-    <rect x="478" y="199" width="38" height="46" rx="3"/><rect x="524" y="199" width="38" height="46" rx="3"/>
-  </g>
-  <g fill="#18324a">
-    <circle cx="221" cy="210" r="5"/><circle cx="267" cy="234" r="5"/><circle cx="313" cy="210" r="5"/>
-    <circle cx="359" cy="234" r="5"/><circle cx="405" cy="210" r="5"/><circle cx="451" cy="234" r="5"/>
-    <circle cx="497" cy="210" r="5"/><circle cx="543" cy="234" r="5"/>
-  </g>
-  <g stroke="#d7b47e" fill="none" stroke-width="3">
-    <path d="M155 126V98H605V126M155 320V346H605V320"/>
-    <path d="M178 174V151H582V174M178 270V293H582V270"/>
-    <path d="M221 245V267M313 245V267M405 245V267M497 245V267"/>
-    <path d="M221 267H497" stroke-dasharray="4 5"/>
-  </g>
-  <g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="11" letter-spacing="2">
-    <text x="38" y="52">TAVOLA 02 / MACCHINE PROGRAMMABILI</text>
-    <text x="566" y="392">FIG. B — 1804 / 1843</text>
-  </g>
-  <g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="10">
-    <text x="104" y="91">CARTONE PERFORATO</text><text x="548" y="151">SEQUENZA</text>
-    <text x="110" y="355">ISTRUZIONI CODIFICATE</text>
-  </g>
-  <g stroke="#e6bf87" fill="none" stroke-width="1.5">
-    <path d="M183 95L221 192M620 155L562 198M180 349L221 270"/>
-  </g>
+      <h2 id="h-sale">Le sale</h2>
+      <p class="lead">I reperti sono raggruppati per tema. Tutte le applicazioni sono in italiano.</p>
+      <div class="lab-machine" aria-label="Tavole tecniche delle cinque sale">
+        <div aria-hidden="false" class="lab-slide is-active" data-plate="0">
+<svg role="presentation" viewbox="0 0 760 430" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient id="machineMetal" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0" stop-color="#f0d7a8"></stop>
+<stop offset=".48" stop-color="#b98a50"></stop>
+<stop offset="1" stop-color="#73502f"></stop>
+</lineargradient>
+<lineargradient id="machineDark" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#244969"></stop>
+<stop offset="1" stop-color="#0a1b2b"></stop>
+</lineargradient>
+<pattern height="18" id="machineGrid" patternunits="userSpaceOnUse" width="18">
+<path d="M18 0H0V18" fill="none" stroke="#a9c5dc" stroke-opacity=".15" stroke-width="1"></path>
+</pattern>
+<filter height="170%" id="machineShadow" width="160%" x="-30%" y="-30%">
+<fegaussianblur in="SourceAlpha" stddeviation="9"></fegaussianblur>
+<feoffset dy="9"></feoffset>
+<fecomponenttransfer><fefunca slope=".45" type="linear"></fefunca></fecomponenttransfer>
+<femerge><femergenode></femergenode><femergenode in="SourceGraphic"></femergenode></femerge>
+</filter>
+<g fill="none" id="gearLarge" stroke="url(#machineMetal)" stroke-width="5">
+<circle r="91"></circle>
+<circle r="75" stroke-dasharray="3 7" stroke-width="2"></circle>
+<circle r="25" stroke-width="7"></circle>
+<circle fill="#d6b17b" r="9" stroke-width="3"></circle>
+<path d="M0-75V-25M0 25V75M-75 0H-25M25 0H75M-53-53L-18-18M18 18L53 53M53-53L18-18M-18 18L-53 53" stroke-width="7"></path>
+<path d="M-9-100H9V-83H-9ZM-9 83H9V100H-9ZM-100-9H-83V9H-100ZM83-9H100V9H83Z" fill="#b98a50"></path>
+</g>
+<g fill="none" id="gearSmall" stroke="#c9a16a" stroke-width="4">
+<circle r="48"></circle><circle r="35" stroke-dasharray="2 5" stroke-width="2"></circle>
+<circle r="12" stroke-width="5"></circle>
+<path d="M0-35V-12M0 12V35M-35 0H-12M12 0H35M-25-25L-9-9M9 9L25 25M25-25L9-9M-9 9L-25 25" stroke-width="5"></path>
+</g>
+</defs>
+<rect fill="url(#machineGrid)" height="394" rx="8" stroke="#9bbbd5" stroke-opacity=".35" width="724" x="18" y="18"></rect>
+<g fill="none" stroke="#a9c5dc" stroke-opacity=".45" stroke-width="1.5">
+<path d="M38 66H722M38 366H722M90 36V394M670 36V394" stroke-dasharray="5 7"></path>
+<circle cx="380" cy="210" r="172" stroke-dasharray="2 9"></circle>
+<circle cx="380" cy="210" r="151"></circle>
+<path d="M380 28V392M198 210H562" stroke-dasharray="12 5 2 5"></path>
+<path d="M120 83L216 130M642 88L544 132M122 337L216 292M642 337L544 292"></path>
+</g>
+<g filter="url(#machineShadow)">
+<path d="M192 152Q192 132 212 132H548Q568 132 568 152V312Q568 332 548 332H212Q192 332 192 312Z" fill="url(#machineDark)" stroke="#d0aa72" stroke-width="4"></path>
+<path d="M215 153H545V292H215Z" fill="#0c2032" stroke="#8daec8" stroke-opacity=".7" stroke-width="2"></path>
+<path d="M229 174H531V207H229Z" fill="#d9c49e" stroke="#f0d7a8" stroke-width="2"></path>
+<g fill="#283a49" stroke="#8d704b" stroke-width="2">
+<rect height="17" rx="3" width="39" x="244" y="182"></rect><rect height="17" rx="3" width="39" x="291" y="182"></rect>
+<rect height="17" rx="3" width="39" x="338" y="182"></rect><rect height="17" rx="3" width="39" x="385" y="182"></rect>
+<rect height="17" rx="3" width="39" x="432" y="182"></rect><rect height="17" rx="3" width="39" x="479" y="182"></rect>
+</g>
+<g fill="#e7c58d" font-family="Georgia,serif" font-size="12" text-anchor="middle">
+<text x="263" y="195">0</text><text x="310" y="195">1</text><text x="357" y="195">2</text>
+<text x="404" y="195">3</text><text x="451" y="195">4</text><text x="498" y="195">5</text>
+</g>
+<g transform="translate(292 263) scale(.72)"><use href="#gearLarge"></use></g>
+<g transform="translate(435 263) scale(.5)"><use href="#gearSmall"></use></g>
+<path d="M235 224H265M463 224H520M235 304H520" stroke="#d4b17d" stroke-opacity=".7" stroke-width="2"></path>
+<circle cx="235" cy="224" fill="#d4b17d" r="5"></circle><circle cx="520" cy="224" fill="#d4b17d" r="5"></circle>
+<path d="M192 346H568L548 374H212Z" fill="#142b40" stroke="#c39a63" stroke-width="3"></path>
+<path d="M232 374V389M528 374V389" stroke="#c39a63" stroke-width="8"></path>
+</g>
+<g transform="translate(116 116)">
+<circle fill="#102b45" r="34" stroke="#d4b17d" stroke-width="3"></circle>
+<circle fill="none" r="25" stroke="#9bbbd5" stroke-dasharray="3 4" stroke-width="1.5"></circle>
+<path d="M0-21V-9M0 9V21M-21 0H-9M9 0H21" stroke="#d4b17d" stroke-width="3"></path>
+<circle fill="#d4b17d" r="5"></circle>
+</g>
+<g transform="translate(644 296)">
+<circle fill="#102b45" r="27" stroke="#d4b17d" stroke-width="3"></circle>
+<path d="M0-18V-7M0 7V18M-18 0H-7M7 0H18" stroke="#d4b17d" stroke-width="2.5"></path>
+<circle fill="#d4b17d" r="4"></circle>
+</g>
+<g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="11" letter-spacing="2">
+<text x="38" y="52">TAVOLA 01 / CALCOLO MECCANICO</text>
+<text x="570" y="392">FIG. A — 1642 / ∞</text>
+</g>
+<g fill="none" stroke="#e6bf87" stroke-width="1.5">
+<path d="M147 116H182L218 147"></path><path d="M644 258V231L567 194"></path>
+<path d="M292 352V390H252"></path>
+</g>
+<g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="10">
+<text x="38" y="108">TRASMISSIONE</text><text x="612" y="220">REGISTRI</text><text x="174" y="402">RUOTE DENTATE</text>
+</g>
 </svg>
-<span class="lab-stamp">LAB<br>02</span>
+<span class="lab-stamp">LAB<br/>01</span>
 </div>
-  <div class="lab-slide" data-plate="2" aria-hidden="true">
-<svg viewBox="0 0 760 430" role="presentation" xmlns="http://www.w3.org/2000/svg">
-  <defs><pattern id="p3grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#a9c5dc" stroke-opacity=".15"/></pattern></defs>
-  <rect x="18" y="18" width="724" height="394" rx="8" fill="url(#p3grid)" stroke="#9bbbd5" stroke-opacity=".35"/>
-  <g fill="none" stroke="#a9c5dc" stroke-opacity=".4"><path d="M38 66H722M38 366H722M90 36V394M670 36V394" stroke-dasharray="5 7"/><path d="M380 38V390M60 215H700" stroke-dasharray="12 5 2 5"/></g>
-  <g fill="#102b45" stroke="#d0aa72" stroke-width="3">
-    <path d="M115 145H235L270 215L235 285H115L150 215Z"/>
-    <path d="M310 145H430L465 215L430 285H310L345 215Z"/>
-    <path d="M510 145H630L665 215L630 285H510L545 215Z"/>
-  </g>
-  <g fill="#f0d7a8" font-family="Georgia,serif" font-size="25" text-anchor="middle">
-    <text x="190" y="223">AND</text><text x="385" y="223">OR</text><text x="585" y="223">NOT</text>
-  </g>
-  <g stroke="#d0aa72" stroke-width="4" fill="none">
-    <path d="M48 180H115M48 250H115M270 215H310M235 215H270M465 215H510M630 215H700"/>
-    <path d="M700 215l-13 -8v16z" fill="#d0aa72"/>
-  </g>
-  <g fill="#17344d" stroke="#9dbbd2" stroke-width="2">
-    <rect x="72" y="94" width="80" height="34" rx="4"/><rect x="72" y="302" width="80" height="34" rx="4"/>
-    <rect x="608" y="94" width="80" height="34" rx="4"/>
-  </g>
-  <g fill="#d9e7f1" font-family="system-ui,sans-serif" font-size="12" text-anchor="middle"><text x="112" y="116">INGRESSO</text><text x="112" y="324">INGRESSO</text><text x="648" y="116">USCITA</text></g>
-  <g stroke="#d0aa72" stroke-width="2" fill="none"><path d="M112 128V180M112 302V250M648 128V215"/></g>
-  <g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="11" letter-spacing="2"><text x="38" y="52">TAVOLA 03 / LOGICA E COMPUTABILITÀ</text><text x="568" y="392">FIG. C — 1936 / 1965</text></g>
-  <g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="10"><text x="110" y="78">ALGEBRA BOOLEANA</text><text x="518" y="350">CIRCUITO COMBINATORIO</text></g>
-  <g stroke="#e6bf87" fill="none"><path d="M178 82L190 142M588 345L585 289"/></g>
+<div aria-hidden="true" class="lab-slide" data-plate="1">
+<svg role="presentation" viewbox="0 0 760 430" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="18" id="p2grid" patternunits="userSpaceOnUse" width="18"><path d="M18 0H0V18" fill="none" stroke="#a9c5dc" stroke-opacity=".15"></path></pattern>
+<lineargradient id="p2brass" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f0d7a8"></stop><stop offset=".5" stop-color="#b98a50"></stop><stop offset="1" stop-color="#73502f"></stop></lineargradient>
+</defs>
+<rect fill="url(#p2grid)" height="394" rx="8" stroke="#9bbbd5" stroke-opacity=".35" width="724" x="18" y="18"></rect>
+<g fill="none" stroke="#a9c5dc" stroke-opacity=".4">
+<path d="M38 66H722M38 366H722M90 36V394M670 36V394" stroke-dasharray="5 7"></path>
+<path d="M380 38V390M60 215H700" stroke-dasharray="12 5 2 5"></path>
+<rect height="230" rx="4" width="570" x="95" y="105"></rect>
+</g>
+<g fill="#102b45" stroke="url(#p2brass)" stroke-width="4">
+<path d="M130 142H630V304H130Z"></path>
+<path d="M155 165H605V281H155Z" stroke-width="2"></path>
+<path d="M185 188H575V256H185Z" stroke-width="2"></path>
+</g>
+<g fill="#e5c28d" stroke="#b98a50" stroke-width="2">
+<rect height="46" rx="3" width="38" x="202" y="199"></rect><rect height="46" rx="3" width="38" x="248" y="199"></rect>
+<rect height="46" rx="3" width="38" x="294" y="199"></rect><rect height="46" rx="3" width="38" x="340" y="199"></rect>
+<rect height="46" rx="3" width="38" x="386" y="199"></rect><rect height="46" rx="3" width="38" x="432" y="199"></rect>
+<rect height="46" rx="3" width="38" x="478" y="199"></rect><rect height="46" rx="3" width="38" x="524" y="199"></rect>
+</g>
+<g fill="#18324a">
+<circle cx="221" cy="210" r="5"></circle><circle cx="267" cy="234" r="5"></circle><circle cx="313" cy="210" r="5"></circle>
+<circle cx="359" cy="234" r="5"></circle><circle cx="405" cy="210" r="5"></circle><circle cx="451" cy="234" r="5"></circle>
+<circle cx="497" cy="210" r="5"></circle><circle cx="543" cy="234" r="5"></circle>
+</g>
+<g fill="none" stroke="#d7b47e" stroke-width="3">
+<path d="M155 126V98H605V126M155 320V346H605V320"></path>
+<path d="M178 174V151H582V174M178 270V293H582V270"></path>
+<path d="M221 245V267M313 245V267M405 245V267M497 245V267"></path>
+<path d="M221 267H497" stroke-dasharray="4 5"></path>
+</g>
+<g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="11" letter-spacing="2">
+<text x="38" y="52">TAVOLA 02 / MACCHINE PROGRAMMABILI</text>
+<text x="566" y="392">FIG. B — 1804 / 1843</text>
+</g>
+<g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="10">
+<text x="104" y="91">CARTONE PERFORATO</text><text x="548" y="151">SEQUENZA</text>
+<text x="110" y="355">ISTRUZIONI CODIFICATE</text>
+</g>
+<g fill="none" stroke="#e6bf87" stroke-width="1.5">
+<path d="M183 95L221 192M620 155L562 198M180 349L221 270"></path>
+</g>
 </svg>
-<span class="lab-stamp">LAB<br>03</span>
+<span class="lab-stamp">LAB<br/>02</span>
 </div>
-  <div class="lab-slide" data-plate="3" aria-hidden="true">
-<svg viewBox="0 0 760 430" role="presentation" xmlns="http://www.w3.org/2000/svg">
-  <defs><pattern id="p4grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#a9c5dc" stroke-opacity=".15"/></pattern><linearGradient id="p4metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#efd6a6"/><stop offset="1" stop-color="#8d6538"/></linearGradient></defs>
-  <rect x="18" y="18" width="724" height="394" rx="8" fill="url(#p4grid)" stroke="#9bbbd5" stroke-opacity=".35"/>
-  <g fill="none" stroke="#a9c5dc" stroke-opacity=".4"><path d="M38 66H722M38 366H722M90 36V394M670 36V394" stroke-dasharray="5 7"/><path d="M380 38V390M60 215H700" stroke-dasharray="12 5 2 5"/></g>
-  <g transform="translate(380 220)">
-    <path d="M-225 -94Q-225 -112 -205 -112H205Q225 -112 225 -94V112H-225Z" fill="#102b45" stroke="#d0aa72" stroke-width="4"/>
-    <path d="M-205 -82H205V85H-205Z" fill="#0b2033" stroke="#8daec8" stroke-opacity=".8" stroke-width="2"/>
-    <g fill="url(#p4metal)" stroke="#684b2d" stroke-width="3">
-      <circle cx="-130" cy="-3" r="65"/><circle cx="0" cy="-3" r="65"/><circle cx="130" cy="-3" r="65"/>
-    </g>
-    <g fill="#16314a" stroke="#e5c28d" stroke-width="2">
-      <circle cx="-130" cy="-3" r="49"/><circle cx="0" cy="-3" r="49"/><circle cx="130" cy="-3" r="49"/>
-    </g>
-    <g fill="#e8c995" font-family="Georgia,serif" font-size="22" text-anchor="middle">
-      <text x="-130" y="5">I</text><text x="0" y="5">II</text><text x="130" y="5">III</text>
-    </g>
-    <g stroke="#d0aa72" stroke-width="3" fill="none"><path d="M-130 -52V-40M-130 40V52M0 -52V-40M0 40V52M130 -52V-40M130 40V52"/><path d="M-180 88H180"/></g>
-    <g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="10" text-anchor="middle"><text x="-130" y="75">ROTORE I</text><text x="0" y="75">ROTORE II</text><text x="130" y="75">ROTORE III</text></g>
-    <path d="M-190 -112V-140H190V-112" fill="none" stroke="#d0aa72" stroke-width="3"/>
-    <g fill="#e5c28d" stroke="#7d5a35" stroke-width="2">
-      <rect x="-175" y="-168" width="350" height="26" rx="4"/>
-      <rect x="-158" y="-161" width="25" height="12"/><rect x="-112" y="-161" width="25" height="12"/><rect x="-66" y="-161" width="25" height="12"/>
-      <rect x="-20" y="-161" width="25" height="12"/><rect x="26" y="-161" width="25" height="12"/><rect x="72" y="-161" width="25" height="12"/><rect x="118" y="-161" width="25" height="12"/>
-    </g>
-  </g>
-  <g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="11" letter-spacing="2"><text x="38" y="52">TAVOLA 04 / CRITTOGRAFIA</text><text x="566" y="392">FIG. D — 1918 / 1945</text></g>
-  <g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="10"><text x="95" y="133">CABLATURA INTERNA</text><text x="548" y="133">DISCHI CIFRANTI</text><text x="105" y="345">SOSTITUZIONE POLIALFABETICA</text></g>
-  <g stroke="#e6bf87" fill="none" stroke-width="1.5"><path d="M208 137L258 174M548 137L510 176M248 341L315 311"/></g>
+<div aria-hidden="true" class="lab-slide" data-plate="2">
+<svg role="presentation" viewbox="0 0 760 430" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern height="18" id="p3grid" patternunits="userSpaceOnUse" width="18"><path d="M18 0H0V18" fill="none" stroke="#a9c5dc" stroke-opacity=".15"></path></pattern></defs>
+<rect fill="url(#p3grid)" height="394" rx="8" stroke="#9bbbd5" stroke-opacity=".35" width="724" x="18" y="18"></rect>
+<g fill="none" stroke="#a9c5dc" stroke-opacity=".4"><path d="M38 66H722M38 366H722M90 36V394M670 36V394" stroke-dasharray="5 7"></path><path d="M380 38V390M60 215H700" stroke-dasharray="12 5 2 5"></path></g>
+<g fill="#102b45" stroke="#d0aa72" stroke-width="3">
+<path d="M115 145H235L270 215L235 285H115L150 215Z"></path>
+<path d="M310 145H430L465 215L430 285H310L345 215Z"></path>
+<path d="M510 145H630L665 215L630 285H510L545 215Z"></path>
+</g>
+<g fill="#f0d7a8" font-family="Georgia,serif" font-size="25" text-anchor="middle">
+<text x="190" y="223">AND</text><text x="385" y="223">OR</text><text x="585" y="223">NOT</text>
+</g>
+<g fill="none" stroke="#d0aa72" stroke-width="4">
+<path d="M48 180H115M48 250H115M270 215H310M235 215H270M465 215H510M630 215H700"></path>
+<path d="M700 215l-13 -8v16z" fill="#d0aa72"></path>
+</g>
+<g fill="#17344d" stroke="#9dbbd2" stroke-width="2">
+<rect height="34" rx="4" width="80" x="72" y="94"></rect><rect height="34" rx="4" width="80" x="72" y="302"></rect>
+<rect height="34" rx="4" width="80" x="608" y="94"></rect>
+</g>
+<g fill="#d9e7f1" font-family="system-ui,sans-serif" font-size="12" text-anchor="middle"><text x="112" y="116">INGRESSO</text><text x="112" y="324">INGRESSO</text><text x="648" y="116">USCITA</text></g>
+<g fill="none" stroke="#d0aa72" stroke-width="2"><path d="M112 128V180M112 302V250M648 128V215"></path></g>
+<g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="11" letter-spacing="2"><text x="38" y="52">TAVOLA 03 / LOGICA E COMPUTABILITÀ</text><text x="568" y="392">FIG. C — 1936 / 1965</text></g>
+<g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="10"><text x="110" y="78">ALGEBRA BOOLEANA</text><text x="518" y="350">CIRCUITO COMBINATORIO</text></g>
+<g fill="none" stroke="#e6bf87"><path d="M178 82L190 142M588 345L585 289"></path></g>
 </svg>
-<span class="lab-stamp">LAB<br>04</span>
+<span class="lab-stamp">LAB<br/>03</span>
 </div>
-  <div class="lab-slide" data-plate="4" aria-hidden="true">
-<svg viewBox="0 0 760 430" role="presentation" xmlns="http://www.w3.org/2000/svg">
-  <defs><pattern id="p5grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#a9c5dc" stroke-opacity=".15"/></pattern></defs>
-  <rect x="18" y="18" width="724" height="394" rx="8" fill="url(#p5grid)" stroke="#9bbbd5" stroke-opacity=".35"/>
-  <g fill="none" stroke="#a9c5dc" stroke-opacity=".4"><path d="M38 66H722M38 366H722M90 36V394M670 36V394" stroke-dasharray="5 7"/><path d="M380 38V390M60 215H700" stroke-dasharray="12 5 2 5"/></g>
-  <g transform="translate(240 220)" stroke="#d0aa72" stroke-width="3" fill="none">
-    <path d="M-112 -118H112L112 118H-112Z"/>
-    <path d="M-112 -43H112M-112 43H112M-37 -118V118M37 -118V118" stroke-opacity=".5"/>
-    <g fill="#d7b47e" stroke="#795832">
-      <circle cx="-74" cy="-80" r="12"/><circle cx="0" cy="-80" r="12"/><circle cx="74" cy="-80" r="12"/>
-      <circle cx="-74" cy="0" r="12"/><circle cx="0" cy="0" r="12"/><circle cx="74" cy="0" r="12"/>
-      <circle cx="-74" cy="80" r="12"/><circle cx="0" cy="80" r="12"/><circle cx="74" cy="80" r="12"/>
-    </g>
-    <path d="M-74 -80L0 0L74 80M74 -80L0 0L-74 80" stroke="#e6c58e" stroke-dasharray="5 6"/>
-  </g>
-  <g transform="translate(530 218)">
-    <circle r="112" fill="#102b45" stroke="#d0aa72" stroke-width="3"/>
-    <circle r="89" fill="none" stroke="#9bbbd5" stroke-width="2" stroke-dasharray="4 7"/>
-    <path d="M-70 -70L70 70M70 -70L-70 70M0 -89V89M-89 0H89" stroke="#d0aa72" stroke-opacity=".7" stroke-width="2"/>
-    <path d="M-58 -58L58 -58L58 58L-58 58Z" fill="none" stroke="#d0aa72" stroke-width="2"/>
-    <path d="M0 -58L58 0L0 58L-58 0Z" fill="none" stroke="#d0aa72" stroke-width="2"/>
-    <circle r="9" fill="#e4c28d"/>
-    <g fill="#e4c28d" font-family="Georgia,serif" font-size="14" text-anchor="middle"><text x="0" y="-130">N</text><text x="130" y="5">E</text><text x="0" y="137">S</text><text x="-130" y="5">O</text></g>
-  </g>
-  <g stroke="#d0aa72" fill="none" stroke-width="3"><path d="M352 220H402M390 210L402 220L390 230"/></g>
-  <g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="11" letter-spacing="2"><text x="38" y="52">TAVOLA 05 / MODELLI E LINGUAGGI</text><text x="566" y="392">FIG. E — 1883 / 1986</text></g>
-  <g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="10"><text x="112" y="83">RICORSIONE</text><text x="480" y="85">AUTOMI CELLULARI</text><text x="98" y="365">SEQUENZA DI MOSSE</text></g>
-  <g stroke="#e6bf87" fill="none" stroke-width="1.5"><path d="M180 87L204 103M526 90L530 106M195 360L240 339"/></g>
+<div aria-hidden="true" class="lab-slide" data-plate="3">
+<svg role="presentation" viewbox="0 0 760 430" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern height="18" id="p4grid" patternunits="userSpaceOnUse" width="18"><path d="M18 0H0V18" fill="none" stroke="#a9c5dc" stroke-opacity=".15"></path></pattern><lineargradient id="p4metal" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#efd6a6"></stop><stop offset="1" stop-color="#8d6538"></stop></lineargradient></defs>
+<rect fill="url(#p4grid)" height="394" rx="8" stroke="#9bbbd5" stroke-opacity=".35" width="724" x="18" y="18"></rect>
+<g fill="none" stroke="#a9c5dc" stroke-opacity=".4"><path d="M38 66H722M38 366H722M90 36V394M670 36V394" stroke-dasharray="5 7"></path><path d="M380 38V390M60 215H700" stroke-dasharray="12 5 2 5"></path></g>
+<g transform="translate(380 220)">
+<path d="M-225 -94Q-225 -112 -205 -112H205Q225 -112 225 -94V112H-225Z" fill="#102b45" stroke="#d0aa72" stroke-width="4"></path>
+<path d="M-205 -82H205V85H-205Z" fill="#0b2033" stroke="#8daec8" stroke-opacity=".8" stroke-width="2"></path>
+<g fill="url(#p4metal)" stroke="#684b2d" stroke-width="3">
+<circle cx="-130" cy="-3" r="65"></circle><circle cx="0" cy="-3" r="65"></circle><circle cx="130" cy="-3" r="65"></circle>
+</g>
+<g fill="#16314a" stroke="#e5c28d" stroke-width="2">
+<circle cx="-130" cy="-3" r="49"></circle><circle cx="0" cy="-3" r="49"></circle><circle cx="130" cy="-3" r="49"></circle>
+</g>
+<g fill="#e8c995" font-family="Georgia,serif" font-size="22" text-anchor="middle">
+<text x="-130" y="5">I</text><text x="0" y="5">II</text><text x="130" y="5">III</text>
+</g>
+<g fill="none" stroke="#d0aa72" stroke-width="3"><path d="M-130 -52V-40M-130 40V52M0 -52V-40M0 40V52M130 -52V-40M130 40V52"></path><path d="M-180 88H180"></path></g>
+<g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="10" text-anchor="middle"><text x="-130" y="75">ROTORE I</text><text x="0" y="75">ROTORE II</text><text x="130" y="75">ROTORE III</text></g>
+<path d="M-190 -112V-140H190V-112" fill="none" stroke="#d0aa72" stroke-width="3"></path>
+<g fill="#e5c28d" stroke="#7d5a35" stroke-width="2">
+<rect height="26" rx="4" width="350" x="-175" y="-168"></rect>
+<rect height="12" width="25" x="-158" y="-161"></rect><rect height="12" width="25" x="-112" y="-161"></rect><rect height="12" width="25" x="-66" y="-161"></rect>
+<rect height="12" width="25" x="-20" y="-161"></rect><rect height="12" width="25" x="26" y="-161"></rect><rect height="12" width="25" x="72" y="-161"></rect><rect height="12" width="25" x="118" y="-161"></rect>
+</g>
+</g>
+<g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="11" letter-spacing="2"><text x="38" y="52">TAVOLA 04 / CRITTOGRAFIA</text><text x="566" y="392">FIG. D — 1918 / 1945</text></g>
+<g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="10"><text x="95" y="133">CABLATURA INTERNA</text><text x="548" y="133">DISCHI CIFRANTI</text><text x="105" y="345">SOSTITUZIONE POLIALFABETICA</text></g>
+<g fill="none" stroke="#e6bf87" stroke-width="1.5"><path d="M208 137L258 174M548 137L510 176M248 341L315 311"></path></g>
 </svg>
-<span class="lab-stamp">LAB<br>05</span>
+<span class="lab-stamp">LAB<br/>04</span>
 </div>
-</div>r>01</span>
-        </div>
+<div aria-hidden="true" class="lab-slide" data-plate="4">
+<svg role="presentation" viewbox="0 0 760 430" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern height="18" id="p5grid" patternunits="userSpaceOnUse" width="18"><path d="M18 0H0V18" fill="none" stroke="#a9c5dc" stroke-opacity=".15"></path></pattern></defs>
+<rect fill="url(#p5grid)" height="394" rx="8" stroke="#9bbbd5" stroke-opacity=".35" width="724" x="18" y="18"></rect>
+<g fill="none" stroke="#a9c5dc" stroke-opacity=".4"><path d="M38 66H722M38 366H722M90 36V394M670 36V394" stroke-dasharray="5 7"></path><path d="M380 38V390M60 215H700" stroke-dasharray="12 5 2 5"></path></g>
+<g fill="none" stroke="#d0aa72" stroke-width="3" transform="translate(240 220)">
+<path d="M-112 -118H112L112 118H-112Z"></path>
+<path d="M-112 -43H112M-112 43H112M-37 -118V118M37 -118V118" stroke-opacity=".5"></path>
+<g fill="#d7b47e" stroke="#795832">
+<circle cx="-74" cy="-80" r="12"></circle><circle cx="0" cy="-80" r="12"></circle><circle cx="74" cy="-80" r="12"></circle>
+<circle cx="-74" cy="0" r="12"></circle><circle cx="0" cy="0" r="12"></circle><circle cx="74" cy="0" r="12"></circle>
+<circle cx="-74" cy="80" r="12"></circle><circle cx="0" cy="80" r="12"></circle><circle cx="74" cy="80" r="12"></circle>
+</g>
+<path d="M-74 -80L0 0L74 80M74 -80L0 0L-74 80" stroke="#e6c58e" stroke-dasharray="5 6"></path>
+</g>
+<g transform="translate(530 218)">
+<circle fill="#102b45" r="112" stroke="#d0aa72" stroke-width="3"></circle>
+<circle fill="none" r="89" stroke="#9bbbd5" stroke-dasharray="4 7" stroke-width="2"></circle>
+<path d="M-70 -70L70 70M70 -70L-70 70M0 -89V89M-89 0H89" stroke="#d0aa72" stroke-opacity=".7" stroke-width="2"></path>
+<path d="M-58 -58L58 -58L58 58L-58 58Z" fill="none" stroke="#d0aa72" stroke-width="2"></path>
+<path d="M0 -58L58 0L0 58L-58 0Z" fill="none" stroke="#d0aa72" stroke-width="2"></path>
+<circle fill="#e4c28d" r="9"></circle>
+<g fill="#e4c28d" font-family="Georgia,serif" font-size="14" text-anchor="middle"><text x="0" y="-130">N</text><text x="130" y="5">E</text><text x="0" y="137">S</text><text x="-130" y="5">O</text></g>
+</g>
+<g fill="none" stroke="#d0aa72" stroke-width="3"><path d="M352 220H402M390 210L402 220L390 230"></path></g>
+<g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="11" letter-spacing="2"><text x="38" y="52">TAVOLA 05 / MODELLI E LINGUAGGI</text><text x="566" y="392">FIG. E — 1883 / 1986</text></g>
+<g fill="#e6bf87" font-family="system-ui,sans-serif" font-size="10"><text x="112" y="83">RICORSIONE</text><text x="480" y="85">AUTOMI CELLULARI</text><text x="98" y="365">SEQUENZA DI MOSSE</text></g>
+<g fill="none" stroke="#e6bf87" stroke-width="1.5"><path d="M180 87L204 103M526 90L530 106M195 360L240 339"></path></g>
+</svg>
+<span class="lab-stamp">LAB<br/>05</span>
+</div>
       </div>
       <nav class="lab-departments" aria-label="Accesso diretto ai reparti">
-        <a href="#calcolo-meccanico"><span>01</span> Calcolo meccanico</a>
-        <a href="#macchine-programmabili"><span>02</span> Macchine programmabili</a>
-        <a href="#logica-computabilita"><span>03</span> Logica e computabilità</a>
-        <a href="#crittografia"><span>04</span> Crittografia</a>
-        <a href="#modelli-linguaggi"><span>05</span> Modelli e linguaggi</a>
+        <a href="#calcolo-meccanico" data-plate="0">Calcolo meccanico</a>
+        <a href="#macchine-programmabili" data-plate="1">Macchine programmabili</a>
+        <a href="#logica-computabilita" data-plate="2">Logica e computabilità</a>
+        <a href="#crittografia" data-plate="3">Crittografia</a>
+        <a href="#modelli-linguaggi" data-plate="4">Modelli e linguaggi</a>
       </nav>
       <div id="sale-list"></div>
     </div>
@@ -758,7 +586,7 @@
   <div class="wrap">
     <p id="nota-non-affiliazione"></p>
     <p id="nota-licenza"></p>
-    <p><a href="index.html">Torna alla versione originale</a></p>
+    <p><a href="prova.html">Versione laboratorio</a></p>
   </div>
 </footer>
 
@@ -1056,7 +884,6 @@
     document.querySelectorAll("#sale .lab-departments a")
   );
   if (!root || controls.length !== 5) return;
-
   var slides = Array.prototype.slice.call(root.querySelectorAll(".lab-slide"));
   if (slides.length !== 5) return;
 
@@ -1069,12 +896,8 @@
   }
 
   controls.forEach(function (control, index) {
-    control.addEventListener("mouseenter", function () {
-      show(index);
-    });
-    control.addEventListener("focus", function () {
-      show(index);
-    });
+    control.addEventListener("mouseenter", function () { show(index); });
+    control.addEventListener("focus", function () { show(index); });
   });
 })();
 </script>
