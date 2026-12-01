@@ -767,7 +767,7 @@
     var shot = online
       ? el("a", { "class": "shot", href: r.url, target: "_blank", rel: "noopener", tabindex: "-1", "aria-hidden": "true" })
       : el("div", { "class": "shot", "aria-hidden": "true" });
-    var src = r.immagine || (r.id === "antikythera" ? "img/machinatio-antikythera.webp" : (r.slug ? "img/" + r.slug + ".webp" : null));
+    var src = r.immagine || (r.slug ? "img/" + r.slug + ".webp" : null);
     if (!src) { shot.appendChild(placeholder(r)); return shot; }
     var img = el("img", { alt: "", width: "640", height: "400", loading: "lazy", decoding: "async" });
     img.addEventListener("error", function () { shot.replaceChildren(placeholder(r)); });
