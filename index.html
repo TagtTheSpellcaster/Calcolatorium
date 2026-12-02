@@ -1,6 +1,7 @@
 <!doctype html>
 <!--
   Calcolatorium — Museo interattivo del calcolo
+  Un progetto di Officina degli Enigmi
   Copyright (C) 2026 Alessandro Valli
   SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -280,7 +281,8 @@
   footer.site { margin-top: 3rem; border-top: 1px solid rgba(158,197,232,.28); padding: 1.5rem 0 3rem; background: #0d2745; color: #d6e4f3; font-size: .95rem; }
   footer.site p { margin: .3rem 0; max-width: 46rem; }
   footer.site .contact { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; max-width: none; margin-top: .9rem; }
-  footer.site .brandline { margin-top: .8rem; max-width: none; color: #a9c5dc; font: 500 clamp(.7rem, 1.1vw, .825rem)/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; white-space: normal; overflow-wrap: anywhere; }
+  footer.site .licenze .label { margin-right: .6rem; color: #f2c185; font: 700 .8rem/1 system-ui, "Segoe UI", Roboto, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+  footer.site .brandline { margin-top: 1.4rem; max-width: none; color: #a9c5dc; font: 500 clamp(.7rem, 1.1vw, .825rem)/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; white-space: normal; overflow-wrap: anywhere; }
 
 
   /* ---------- Laboratorio: ingresso illustrato ---------- */
@@ -661,9 +663,9 @@
 <footer class="site">
   <div class="wrap">
     <p id="nota-non-affiliazione"></p>
-    <p class="brandline">OFFICINA DEGLI ENIGMI · MACHINA MACHINARUM</p>
-    <p id="nota-licenza"></p>
+    <p id="nota-licenza" class="licenze" hidden><span class="label">Licenze</span> <span id="nota-licenza-testo"></span></p>
     <p id="nota-contatti" class="contact"></p>
+    <p class="brandline">OFFICINA DEGLI ENIGMI · MACHINA MACHINARUM</p>
   </div>
 </footer>
 
@@ -965,7 +967,10 @@
     var lic = [];
     if (m.licenza_codice) lic.push("Codice: " + m.licenza_codice);
     if (m.licenza_contenuti) lic.push("Contenuti: " + m.licenza_contenuti);
-    document.getElementById("nota-licenza").textContent = lic.join(" · ");
+    if (lic.length) {
+      document.getElementById("nota-licenza-testo").textContent = lic.join(" · ");
+      document.getElementById("nota-licenza").hidden = false;
+    }
 
     /* Contatti: l'indirizzo è nel JSON diviso in due parti e viene composto qui, a pagina caricata,
        così non compare per intero nel sorgente HTML. */
