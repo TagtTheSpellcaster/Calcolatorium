@@ -1,0 +1,60 @@
+# Controllo dei reperti — Calcolatorium
+# Un progetto di Officina degli Enigmi
+# Copyright (C) 2026 Alessandro Valli
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Si avvia a mano: scheda "Actions" del repository -> "Controllo reperti" -> "Run workflow".
+# Il report compare nella pagina dell'esecuzione (riquadro "Summary") ed è scaricabile come file.
+
+name: Controllo reperti
+
+on:
+  workflow_dispatch:
+    inputs:
+      browser:
+        description: "Apri anche le app in un browser vero (più lento, più preciso)"
+        type: boolean
+        default: false
+  # Per un controllo automatico mensile, togliere il "#" dalle tre righe seguenti.
+  # Se qualcosa non va, la run risulta rossa e GitHub ti manda un'email.
+  # schedule:
+  #   - cron: "0 6 1 * *"   # il primo di ogni mese, alle 06:00 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  controllo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica il repository
+        uses: actions/checkout@v4
+
+      - name: Prepara Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Installa Playwright (solo se richiesto il browser)
+        if: ${{ inputs.browser }}
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Esegui il controllo
+        run: |
+          ARGS="--site https://tagtthespellcaster.github.io/Calcolatorium/ --out report"
+          if [ "${{ inputs.browser }}" = "true" ]; then ARGS="$ARGS --browser"; fi
+          node controllo-reperti.js $ARGS
+
+      - name: Mostra il report nella pagina dell'esecuzione
+        if: always()
+        run: |
+          if [ -f report/report-controllo.md ]; then cat report/report-controllo.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Conserva i report come file scaricabili
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-controllo
+          path: report/
