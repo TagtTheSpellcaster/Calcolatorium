@@ -1,10 +1,8 @@
 # Calcolatorium
 
-[![Sito online](https://img.shields.io/badge/sito-online-2ea44f)](https://tagtthespellcaster.github.io/Calcolatorium/)
 [![Licenza codice: GPL v3](https://img.shields.io/badge/licenza%20codice-GPL%20v3-blue)](https://www.gnu.org/licenses/gpl-3.0.html)
 [![Licenza contenuti: CC BY-SA 4.0](https://img.shields.io/badge/licenza%20contenuti-CC%20BY--SA%204.0-lightgrey)](https://creativecommons.org/licenses/by-sa/4.0/deed.it)
 [![Lingua: italiano](https://img.shields.io/badge/lingua-italiano-informational)](#)
-[![Per medie e superiori](https://img.shields.io/badge/per-medie%20e%20superiori-orange)](#)
 [![HTML5, CSS e JavaScript](https://img.shields.io/badge/HTML5%20%C2%B7%20CSS%20%C2%B7%20JavaScript-senza%20dipendenze-brightgreen)](#struttura)
 [![Ospitato su GitHub Pages](https://img.shields.io/badge/hosting-GitHub%20Pages-222?logo=github)](https://pages.github.com/)
 [![Ultimo commit](https://img.shields.io/github/last-commit/tagtthespellcaster/Calcolatorium)](https://github.com/tagtthespellcaster/Calcolatorium/commits)
