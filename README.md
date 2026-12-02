@@ -61,9 +61,9 @@ Per errori nei testi, link che non funzionano o problemi nelle applicazioni, usa
 
 ## Licenze
 
-- **Codice** (`index.html` e script): AGPL-3.0-or-later — testo completo nel file `LICENSE`. *(Verificare se si preferisce `-only`.)*
-- **Testi e contenuti** (`reperti.json`, schede): *da definire* (si valuta una licenza Creative Commons, per esempio CC BY-SA 4.0).
-- **Immagini** (`img/`): *da definire*, in funzione delle applicazioni da cui provengono.
-- **Font Cinzel** (`fonts/`): © The Cinzel Project Authors, SIL Open Font License 1.1 — testo in `fonts/Cinzel-OFL.txt`. Il font resta sotto la propria licenza e non è coperto dall'AGPL.
+- **Codice** (`index.html` e script): GNU GPL versione 3 o successive (`GPL-3.0-or-later`) — testo completo nel file `LICENSE`. Lo stesso vale per le applicazioni del museo, ciascuna nel proprio repository.
+- **Testi e contenuti** (`reperti.json`, schede, percorsi): [Creative Commons Attribuzione – Condividi allo stesso modo 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.it) (CC BY-SA 4.0).
+- **Immagini** (`img/`): *da definire*. Gli screenshot mostrano le interfacce delle applicazioni; l'immagine di anteprima per le condivisioni (`og-image.png`) è stata realizzata per questo progetto.
+- **Font Cinzel** (`fonts/`): © The Cinzel Project Authors, SIL Open Font License 1.1 — testo in `fonts/Cinzel-OFL.txt`. Il font resta sotto la propria licenza e non è coperto dalla GPL.
 
 Copyright © 2026 Alessandro Valli.

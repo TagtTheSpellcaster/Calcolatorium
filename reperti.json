@@ -5,8 +5,8 @@
     "lingua": "it",
     "base_url": "https://tagtthespellcaster.github.io/",
     "nota_non_affiliazione": "Progetto indipendente, non affiliato ad altre istituzioni museali.",
-    "licenza_codice": null,
-    "licenza_contenuti": null,
+    "licenza_codice": "GPL-3.0-or-later",
+    "licenza_contenuti": "CC BY-SA 4.0",
     "contatti": {
       "email_utente": "officinadeglienigmi",
       "email_dominio": "gmail.com",
