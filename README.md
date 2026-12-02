@@ -1,5 +1,5 @@
 # Calcolatorium
-##### Un progetto di Officina degli Enigmi
+#### Un progetto di Officina degli Enigmi
 
 [![Licenza codice: GPL v3](https://img.shields.io/badge/licenza%20codice-GPL%20v3-blue)](https://www.gnu.org/licenses/gpl-3.0.html)
 [![Licenza contenuti: CC BY-SA 4.0](https://img.shields.io/badge/licenza%20contenuti-CC%20BY--SA%204.0-lightgrey)](https://creativecommons.org/licenses/by-sa/4.0/deed.it)
