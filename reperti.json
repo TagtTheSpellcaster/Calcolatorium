@@ -374,9 +374,10 @@
     {
       "id": "programmare-prima-dei-computer",
       "titolo": "Programmare prima dei computer",
-      "da_verificare": ["motivi in bozza: controllare le affermazioni storiche e la corrispondenza con i contenuti delle app", "aggiungere il Telaio Jacquard all'inizio quando sarà online"],
+      "da_verificare": ["motivi in bozza: controllare le affermazioni storiche e la corrispondenza con i contenuti delle app", "motivo dell'Analitica: verificare che corrisponda a come l'app distingue schede delle operazioni e schede dei dati"],
       "tappe": [
-        { "reperto": "analytica", "motivo": "Babbage progetta una macchina comandata da schede perforate: il programma si separa dalla macchina." },
+        { "reperto": "jacquard", "motivo": "Si parte dalle schede perforate: ogni scheda è una riga di tessuto e i fori decidono quali fili si sollevano. Il disegno sta nelle schede, non nel telaio." },
+        { "reperto": "analytica", "motivo": "Babbage riprende l'idea delle schede, ma le usa per comandare un calcolo invece di un disegno: le schede dicono alla macchina quali operazioni eseguire." },
         { "reperto": "automaton-analyticum", "motivo": "Si prova in prima persona: una fila di schede guida un automa, e l'ordine delle istruzioni decide il risultato." },
         { "reperto": "calamus", "motivo": "Le istruzioni diventano testo: un programma Logo descrive il disegno che l'automa traccia." }
       ]
