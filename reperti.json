@@ -356,6 +356,7 @@
         { "reperto": "differenziale", "motivo": "Il calcolo meccanico diventa produzione di intere tabelle numeriche col metodo delle differenze." },
         { "reperto": "analytica", "motivo": "Da una macchina per un solo tipo di calcolo a un progetto programmabile: memoria, unità di calcolo e istruzioni su schede perforate." },
         { "reperto": "turing", "motivo": "Nel 1936 Turing definisce in astratto che cosa significa calcolare, indipendentemente dalla macchina fisica." },
+        { "reperto": "logica-digitale", "motivo": "Dall'idea astratta ai circuiti: le porte logiche, descritte dall'algebra di Boole, si combinano fino a costruire un addizionatore binario." },
         { "reperto": "omino", "motivo": "Un modello didattico di computer a programma memorizzato: istruzioni e dati condividono la stessa memoria." },
         { "reperto": "byte8", "motivo": "Un computer a 8 bit simulato, più vicino ai microcomputer reali, su cui scrivere programmi più lunghi." }
       ]
@@ -366,7 +367,7 @@
       "da_verificare": ["motivi in bozza: controllare le affermazioni storiche e la corrispondenza con i contenuti delle app"],
       "tappe": [
         { "reperto": "antikythera", "motivo": "Un meccanismo a ruote dentate dell'antichità che calcola posizioni astronomiche e cicli del calendario." },
-        { "reperto": "pascalina", "motivo": "Molti secoli dopo, una macchina a ruote dentate per l'aritmetica, con il riporto automatico." },
+        { "reperto": "pascalina", "motivo": "Tra le due passano circa diciotto secoli e il museo non ha reperti intermedi. Qui le ruote dentate servono all'aritmetica e non all'astronomia, con il riporto eseguito dal meccanismo." },
         { "reperto": "leibniz", "motivo": "Si aggiungono moltiplicazione e divisione." },
         { "reperto": "differenziale", "motivo": "La macchina non esegue più un calcolo alla volta ma ripete da sola lo stesso procedimento per produrre tabelle." }
       ]
