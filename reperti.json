@@ -137,22 +137,22 @@
     },
     {
       "id": "logica-digitale",
-      "slug": null,
-      "nome": "Laboratorio di logica digitale",
+      "slug": "Officina-Logica",
+      "nome": "Officina Logica",
       "nome_comune": "Porte logiche e circuiti combinatori",
       "sala": "logica-computabilita",
       "anno": "1854 (Boole, algebra della logica)",
       "anno_ordinamento": 1854,
       "autore_storico": "George Boole (algebra); anno e attribuzione da rivedere in base al taglio della scheda",
-      "descrizione_breve": "Porte logiche, circuiti combinatori, addizionatore binario.",
+      "descrizione_breve": "Porte logiche, circuiti combinatori e addizionatore binario: introduzione storica, tutorial interattivo, esercizi a difficoltà crescente e modalità libera con circuiti già pronti e porte da combinare.",
       "fascia_eta": "da 13 anni",
       "durata_minuti": 30,
       "prerequisiti": null,
       "correlati": ["byte8", "turing"],
-      "stato": "in_arrivo",
-      "url": null,
+      "stato": "online",
+      "url": "https://tagtthespellcaster.github.io/Officina-Logica/",
       "lingua": "it",
-      "da_verificare": ["collocazione cronologica", "descrizione da riscrivere a pubblicazione avvenuta"]
+      "da_verificare": ["collocazione cronologica (Boole 1854 o Shannon 1937, secondo il taglio della scheda)", "slug e indirizzo: dedotti dal nome, da confermare", "descrizione: controllare il numero di esercizi e i contenuti effettivi"]
     },
     {
       "id": "turing",
