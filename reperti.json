@@ -80,22 +80,22 @@
     },
     {
       "id": "jacquard",
-      "slug": null,
-      "nome": "Perforatorium Jacquardianum",
+      "slug": "Telarium-Jacquardianum",
+      "nome": "Telarium Jacquardianum",
       "nome_comune": "Telaio Jacquard e schede perforate",
       "sala": "macchine-programmabili",
       "anno": "1804",
       "anno_ordinamento": 1804,
       "autore_storico": "Joseph Marie Jacquard",
-      "descrizione_breve": "Nonogramma come cartone perforato di telaio Jacquard.",
+      "descrizione_breve": "Come un telaio Jacquard legge le schede perforate e tesse un disegno: tutorial animato, storia delle schede perforate, 16 esercizi (leggere, perforare e ripetere le schede, correggere errori) ed esercizio libero con perforatrice a tastiera.",
       "fascia_eta": "da 10 anni",
       "durata_minuti": 15,
       "prerequisiti": null,
       "correlati": ["analytica", "automaton-analyticum"],
-      "stato": "in_arrivo",
-      "url": null,
+      "stato": "online",
+      "url": "https://tagtthespellcaster.github.io/Telarium-Jacquardianum/",
       "lingua": "it",
-      "da_verificare": ["date", "descrizione da riscrivere a pubblicazione avvenuta"]
+      "da_verificare": ["date", "durata: 16 esercizi più tutorial in 15 minuti, da provare sul campo"]
     },
     {
       "id": "differenziale",

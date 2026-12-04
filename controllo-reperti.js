@@ -171,11 +171,25 @@ function resolveUrl(raw, base) {
   } catch (e) { return null; }
 }
 
+/* Decodifica le entità HTML più comuni (&amp;, &quot;, &#39;, &#x27;...), usata per gli attributi e il titolo,
+   che nel sorgente sono scritti in HTML. Non si applica al codice JavaScript. */
+const NAMED_ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+function decodeEntities(s) {
+  return String(s).replace(/&(?:#(\d+)|#x([0-9a-f]+)|([a-z]+));/gi, (m, dec, hex, name) => {
+    try {
+      if (dec) return String.fromCodePoint(Number(dec));
+      if (hex) return String.fromCodePoint(parseInt(hex, 16));
+    } catch (e) { return m; }
+    const v = NAMED_ENTITIES[(name || '').toLowerCase()];
+    return v !== undefined ? v : m;
+  });
+}
+
 function parseAttrs(s) {
   const out = {};
   const re = /([^\s"'<>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
   let m;
-  while ((m = re.exec(s))) out[m[1].toLowerCase()] = m[2] !== undefined ? m[2] : (m[3] !== undefined ? m[3] : (m[4] !== undefined ? m[4] : ''));
+  while ((m = re.exec(s))) out[m[1].toLowerCase()] = decodeEntities(m[2] !== undefined ? m[2] : (m[3] !== undefined ? m[3] : (m[4] !== undefined ? m[4] : '')));
   return out;
 }
 
@@ -257,7 +271,7 @@ function analyzeHtml(html, pageUrl) {
   scriptAttrs.forEach((a) => { if (a.src) res.loads.push({ raw: a.src, kind: 'script', tag: 'script' }); });
 
   const tl = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(rest);
-  if (tl) res.title = tl[1].replace(/\s+/g, ' ').trim();
+  if (tl) res.title = decodeEntities(tl[1].replace(/\s+/g, ' ').trim());
   const lg = /<html\b([^>]*)>/i.exec(rest);
   if (lg) res.lang = parseAttrs(lg[1]).lang || '';
 
